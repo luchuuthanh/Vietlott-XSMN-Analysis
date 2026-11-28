@@ -25,7 +25,7 @@ jobs:
           python - <<'PY'
           import csv,json,html,subprocess,re,unicodedata
           from pathlib import Path
-          from collections import defaultdict,Counter
+          from collections import defaultdict
           from playwright.sync_api import sync_playwright
           from scripts.archive_xsmn_from_primary_sources import parse_minhngoc_station_blocks,normalize_station_key,COUNTS
           day="2026-11-28"
@@ -110,7 +110,7 @@ jobs:
                       details=[]
                       for (st,pr),nums in ref.items():
                           got=parsed.get(st,{}).get(pr,[])
-                          match=sum((Counter(nums)&Counter(got)).values())
+                          match=sum(a == b for a, b in zip(nums, got))
                           details.append({"station":st,"prize":pr,"correct":match,"expected":nums,"recognized":got})
                           correct+=match
                           wrong+=min(len(nums),len(got))-match
