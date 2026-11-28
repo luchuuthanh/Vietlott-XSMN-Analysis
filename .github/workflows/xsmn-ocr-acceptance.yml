@@ -1,19 +1,17 @@
 name: XSMN isolated OCR acceptance
 on:
-  push:
-    paths:
-      - '.github/workflows/xsmn-ocr-acceptance.yml'
-      - 'reports/ocr/reference-*.json'
-      - 'reports/ocr/reference-*.csv'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   test:
+    if: github.ref == 'refs/heads/research/xsmn-ai-governance'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -136,30 +134,3 @@ jobs:
         with:
           name: xsmn-forced-ocr-evidence
           path: ocr-test/
-      - name: Publish isolated OCR test report
-        if: always()
-        env:
-          OCR_OUTCOME: ${{ steps.ocr_test.outcome }}
-        run: |
-          python - <<'PY'
-          import json,os
-          from pathlib import Path
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-          source=Path("ocr-test/report.json")
-          results=json.loads(source.read_text()) if source.exists() else []
-          report={"run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"tested_commit":os.environ["GITHUB_SHA"],"reported_at":datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).isoformat(),"draw_date":"2026-11-28","test_outcome":os.environ.get("OCR_OUTCOME"),"status":"PASS" if sum(r.get("status")=="PASS" for r in results)>=2 and os.environ.get("OCR_OUTCOME")=="success" else "FAIL" if results else "NO_RESULT","sources":results}
-          folder=Path("reports/ocr");folder.mkdir(parents=True,exist_ok=True)
-          (folder/f'{report["run_id"]}-{report["run_attempt"]}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-          (folder/"latest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/ocr/
-          git commit -m "Record isolated OCR acceptance report"
-          for attempt in 1 2 3 4 5; do
-            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
-            sleep 3
-          done
-          exit 1
