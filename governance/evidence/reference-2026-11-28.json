@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-28",
+  "status": "SECONDARY_SOURCE_AGREEMENT",
+  "matches": 72,
+  "rows": 72,
+  "sources": [
+    "https://www.minhngoc.com.vn/free/kqxs/28-11-2026.html",
+    "https://appketqua.net/xo-so-mien-nam/ngay-28-11-2026.html"
+  ],
+  "method": "Separate transcription of station blocks and prize table; exact ordered comparison and digit width",
+  "official": false,
+  "upstream_independence_proven": false,
+  "canonical_recheck": "pending",
+  "ocr": "not run",
+  "reference_commit": "bbb88ddc625ddb7f77408ac7ccca50f9d299b8cf"
+}
