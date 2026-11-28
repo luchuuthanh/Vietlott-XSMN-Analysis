@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "updated_at_vietnam": "2026-11-28T16:53:58.261191+07:00",
+  "updated_at_vietnam": "2026-11-29T00:40:00.771116+07:00",
   "window_start": "2021-11-05",
   "window_end": "2026-11-28",
   "rows": 104670,
@@ -204,7 +204,7 @@
   },
   "archive_status_scope": "PASS applies only to the canonical archive through window_end; latest_live_check has its own status and must not be interpreted as PASS.",
   "last_history_sync": {
-    "checked_at_vietnam": "2026-11-28T05:31:59.938721+07:00",
+    "checked_at_vietnam": "2026-11-29T00:40:00.771116+07:00",
     "status": "PASS",
     "dates_checked": [
       "2026-11-14",
@@ -221,7 +221,7 @@
       "2026-11-27"
     ],
     "new_rows_added": 0,
-    "canonical_rows": 104598,
+    "canonical_rows": 104670,
     "duplicate_keys": 0
   },
   "last_history_recheck": {
