@@ -1,0 +1,2 @@
+# XSMN AI governance sandbox
+Four logical roles, not separately running agents. AI01 implements on this branch only; AI02 validates evidence independently; AI03 assigns and escalates overdue tasks; AI04 audits source evidence and can reopen. No main writes, deployment, paid calls or history mutations. All approvals require distinct role records and verifiable evidence; role labels alone do not establish independent identities. Hourly reporting remains disabled until owner accepts operational tests.
