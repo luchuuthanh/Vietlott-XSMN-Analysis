@@ -1,0 +1,20 @@
+[
+  {
+    "id": "XSMN-01",
+    "owner": "AI01",
+    "reviewer": "AI02",
+    "manager": "AI03",
+    "auditor": "AI04",
+    "status": "OPEN",
+    "remaining": "Verify canonical 72 rows, duplicates and independent sources"
+  },
+  {
+    "id": "XSMN-02",
+    "owner": "AI01",
+    "reviewer": "AI02",
+    "manager": "AI03",
+    "auditor": "AI04",
+    "status": "OPEN",
+    "remaining": "Validate reference provenance, fix OCR, two sources 72/72"
+  }
+]
