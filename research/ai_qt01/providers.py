@@ -32,6 +32,11 @@ def probe(provider, model, approved_free=False):
     try:
         with urllib.request.urlopen(req,timeout=20) as response:
             data=json.load(response)
+            if provider == "cloudflare":
+                result = data.get("result") if isinstance(data, dict) else None
+                reply = result.get("response") if isinstance(result, dict) else None
+                if not (isinstance(reply, str) and reply.strip() and data.get("success") is True):
+                    return {"status": "invalid_response", "http": response.status, "provider": provider, "api_error": True}
             return {"status":"response_received","http":response.status,"provider":provider,"model":model,"api_error":bool(data.get("error") or data.get("success") is False)}
     except urllib.error.HTTPError as exc:
         return {"status":"http_error","http":exc.code,"provider":provider}
