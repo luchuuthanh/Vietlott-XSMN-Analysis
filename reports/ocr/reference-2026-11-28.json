@@ -4,9 +4,13 @@
   "rows": 72,
   "stations": 4,
   "sources": [
-    "https://www.minhngoc.net.vn/free/kqxs/mien-nam/28-11-2026.html",
-    "https://kqxs.wiki/xsmn-28-11-2026"
+    "https://www.minhngoc.com.vn/free/kqxs/28-11-2026.html",
+    "https://ttxs.vn/xsmn/28-11-2026/"
   ],
   "official": false,
-  "verification": "Manual comparison of two published text tables, all numbers in prize order match; isolated OCR reference only, not canonical verification."
+  "verification": "Both dated public text tables manually cross-checked, then programmatically compared against reference CSV in prize order. 72/72, 72 unique keys. Not OCR or canonical-wide verification.",
+  "reference_blob_sha": "76d078b218f40d8e5b1a0625b7967b3d1dc12540",
+  "verified_on": "2026-11-29",
+  "matches": 72,
+  "unique_keys": 72
 }
