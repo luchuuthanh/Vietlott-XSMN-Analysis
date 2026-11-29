@@ -14,8 +14,10 @@ class Archive:
         dt = datetime.fromisoformat(published)
         if dt.tzinfo is None:
             raise ValueError("timezone required")
-        if self.mode == "public" and not verified:
-            raise ValueError("unverified source")
+        if self.mode == "public":
+            # Fail closed until official response verification is implemented.
+            # A caller-supplied flag is not evidence of provenance.
+            raise ValueError("public ingestion disabled pending official source verification")
         raw = json.dumps(payload,sort_keys=True,ensure_ascii=False,allow_nan=False)
         old = self.db.execute("SELECT published,payload FROM draws WHERE mode=? AND draw_id=?",(self.mode,draw_id)).fetchone()
         if old:
