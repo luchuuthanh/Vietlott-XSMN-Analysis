@@ -8,6 +8,7 @@ class Archive:
         self.db = sqlite3.connect(path)
         self.mode = "simulation" if simulated else "public"
         self.db.execute("CREATE TABLE IF NOT EXISTS draws (mode TEXT, draw_id TEXT, published TEXT, payload TEXT, source TEXT, PRIMARY KEY(mode,draw_id))")
+        self.db.execute("CREATE TABLE IF NOT EXISTS conflicts (mode TEXT, draw_id TEXT, published TEXT, payload TEXT, source TEXT, original_published TEXT, original_payload TEXT)")
     def put(self, draw_id, published, payload, source, verified=False):
         if not isinstance(draw_id,str) or not draw_id.strip() or not source or not isinstance(payload,dict) or not payload:
             raise ValueError("invalid record")
@@ -21,10 +22,16 @@ class Archive:
         raw = json.dumps(payload,sort_keys=True,ensure_ascii=False,allow_nan=False)
         old = self.db.execute("SELECT published,payload FROM draws WHERE mode=? AND draw_id=?",(self.mode,draw_id)).fetchone()
         if old:
-            return "duplicate" if old == (published,raw) else "conflict"
+            if old == (published,raw):
+                return "duplicate"
+            with self.db:
+                self.db.execute("INSERT INTO conflicts VALUES (?,?,?,?,?,?,?)", (self.mode,draw_id,published,raw,source,*old))
+            return "conflict"
         with self.db:
             self.db.execute("INSERT INTO draws VALUES (?,?,?,?,?)",(self.mode,draw_id,published,raw,source))
         return "inserted"
+    def conflicts(self):
+        return self.db.execute("SELECT draw_id,published,payload,source,original_published,original_payload FROM conflicts WHERE mode=? ORDER BY rowid",(self.mode,)).fetchall()
     def rows(self):
         return self.db.execute("SELECT draw_id,published,payload,source FROM draws WHERE mode=? ORDER BY published,draw_id",(self.mode,)).fetchall()
     def missing(self, expected_ids):
@@ -36,6 +43,8 @@ def selftest():
     assert a.put("fixture-1",t,{"fixture":1},"synthetic")=="inserted"
     assert a.put("fixture-1",t,{"fixture":1},"synthetic")=="duplicate"
     assert a.put("fixture-1",t,{"fixture":2},"synthetic")=="conflict"
+    assert len(a.conflicts()) == 1
+    assert a.conflicts()[0][0] == "fixture-1"
     assert a.missing(["fixture-1","fixture-2"])==["fixture-2"]
     assert a.put("fixture-2",t,{"fixture":2},"synthetic")=="inserted"
     assert not a.missing(["fixture-1","fixture-2"])
@@ -47,7 +56,7 @@ def selftest():
         pass
     else:
         raise AssertionError("unverified accepted")
-    print("8 assertions passed; synthetic only")
+    print("10 checks passed; synthetic only")
 
 if __name__=="__main__":
     selftest()
