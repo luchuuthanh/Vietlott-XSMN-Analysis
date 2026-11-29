@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-29T14:49:14Z",
+  "generated_at_utc": "2026-11-29T22:12:29Z",
   "source_repository": "https://github.com/vietvudanh/vietlott-data",
   "source_note": "Third-party mirror stating that results are collected from vietlott.vn; cross-check important records against official Vietlott publications.",
   "games": {
@@ -37,8 +37,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "eb8bf3f4f8b71e21a8fc61d10a3560327e1b96eba4ae466a644ae51b4575d85e",
-      "bytes": 161702,
+      "sha256": "4c1fda346148fcca5a1147a5f3ad4e47e9d7ed22d4bd43a45105a541febc559d",
+      "bytes": 161586,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl",
       "source_note": "Merged archive: draws 00001-00197 from the NhanAZ-Data/vietlott-research historical Mega 6/45 CSV (which includes official Vietlott source-page/PDF links); draws 00198 onward from the vietvudanh/vietlott-data mirror. Not every historical row has been independently re-checked against official PDFs.",
       "historical_backfill_source": "https://github.com/NhanAZ-Data/vietlott-research/blob/main/datasets/draws/mega645/all.csv"
@@ -58,8 +58,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "d18febc918ed063b9da56f873dd12d402a777384fe9ed34e0fb88087cdef1dba",
-      "bytes": 109920,
+      "sha256": "7ff2211ef662fcc855afb38aa7a7d84a05f368e784b48c029d81cf3b0fb7711f",
+      "bytes": 109680,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl"
     },
     "MAX3D": {
@@ -115,12 +115,12 @@
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl"
     },
     "BINGO18": {
-      "records": 102575,
+      "records": 102735,
       "first_date": "2024-12-03",
-      "latest_date": "2026-11-28",
+      "latest_date": "2026-11-29",
       "first_draw_id": "0083123",
-      "latest_draw_id": "0198303",
-      "numeric_id_count": 102575,
+      "latest_draw_id": "0198463",
+      "numeric_id_count": 102735,
       "numeric_id_gaps": [
         {
           "after": "134402",
@@ -345,14 +345,14 @@
           "date": "2026-11-04"
         }
       ],
-      "id_order_anomaly_count": 68,
+      "id_order_anomaly_count": 70,
       "schedule_date_anomalies": [],
       "schedule_date_anomaly_count": 0,
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 100,
-      "sha256": "c399c191ada3eaf46bacc231a14b31acac0259c9d97cc22dd705c2fce00f3e3c",
-      "bytes": 13901915,
+      "sha256": "8b6555398afaafb2cd52fe75fe059ab10f454254543cb51fa6c5f8ac78f5f231",
+      "bytes": 13921809,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl",
       "warning": "Numeric draw-id gaps detected; Draw IDs are not in ascending source order. Inspect source history before treating archive as complete."
     }
