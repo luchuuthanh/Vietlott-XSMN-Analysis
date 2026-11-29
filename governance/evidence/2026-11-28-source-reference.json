@@ -1,0 +1,590 @@
+{
+  "date": "2026-11-28",
+  "sources": [
+    "https://ttxs.vn/xsmn/28-11-2026/",
+    "https://www.minhngoc.com.vn/free/kqxs/28-11-2026.html"
+  ],
+  "method": "manual transcription from retrieved HTML text, programmatic positional comparison; not OCR",
+  "matches": 72,
+  "unique_reference_keys": 72,
+  "canonical_verified": false,
+  "canonical_read_error": "CSV connector returned empty content, blob 0563618dbc249e34d1de126d1c07f4b74dfb30db",
+  "rows": [
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G8",
+      "index": 1,
+      "ttxs": "16",
+      "minhngoc": "16"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G7",
+      "index": 1,
+      "ttxs": "252",
+      "minhngoc": "252"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G6",
+      "index": 1,
+      "ttxs": "5512",
+      "minhngoc": "5512"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G6",
+      "index": 2,
+      "ttxs": "7825",
+      "minhngoc": "7825"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G6",
+      "index": 3,
+      "ttxs": "5873",
+      "minhngoc": "5873"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G5",
+      "index": 1,
+      "ttxs": "4530",
+      "minhngoc": "4530"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G4",
+      "index": 1,
+      "ttxs": "07039",
+      "minhngoc": "07039"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G4",
+      "index": 2,
+      "ttxs": "78143",
+      "minhngoc": "78143"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G4",
+      "index": 3,
+      "ttxs": "88710",
+      "minhngoc": "88710"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G4",
+      "index": 4,
+      "ttxs": "48209",
+      "minhngoc": "48209"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G4",
+      "index": 5,
+      "ttxs": "82254",
+      "minhngoc": "82254"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G4",
+      "index": 6,
+      "ttxs": "11005",
+      "minhngoc": "11005"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G4",
+      "index": 7,
+      "ttxs": "53583",
+      "minhngoc": "53583"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G3",
+      "index": 1,
+      "ttxs": "61008",
+      "minhngoc": "61008"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G3",
+      "index": 2,
+      "ttxs": "09013",
+      "minhngoc": "09013"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G2",
+      "index": 1,
+      "ttxs": "12952",
+      "minhngoc": "12952"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "G1",
+      "index": 1,
+      "ttxs": "26903",
+      "minhngoc": "26903"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "TP. Hồ Chí Minh",
+      "grade": "DB",
+      "index": 1,
+      "ttxs": "992693",
+      "minhngoc": "992693"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G8",
+      "index": 1,
+      "ttxs": "54",
+      "minhngoc": "54"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G7",
+      "index": 1,
+      "ttxs": "062",
+      "minhngoc": "062"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G6",
+      "index": 1,
+      "ttxs": "9705",
+      "minhngoc": "9705"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G6",
+      "index": 2,
+      "ttxs": "1154",
+      "minhngoc": "1154"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G6",
+      "index": 3,
+      "ttxs": "7292",
+      "minhngoc": "7292"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G5",
+      "index": 1,
+      "ttxs": "6294",
+      "minhngoc": "6294"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G4",
+      "index": 1,
+      "ttxs": "12992",
+      "minhngoc": "12992"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G4",
+      "index": 2,
+      "ttxs": "50568",
+      "minhngoc": "50568"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G4",
+      "index": 3,
+      "ttxs": "70036",
+      "minhngoc": "70036"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G4",
+      "index": 4,
+      "ttxs": "54183",
+      "minhngoc": "54183"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G4",
+      "index": 5,
+      "ttxs": "89389",
+      "minhngoc": "89389"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G4",
+      "index": 6,
+      "ttxs": "24129",
+      "minhngoc": "24129"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G4",
+      "index": 7,
+      "ttxs": "04311",
+      "minhngoc": "04311"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G3",
+      "index": 1,
+      "ttxs": "54239",
+      "minhngoc": "54239"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G3",
+      "index": 2,
+      "ttxs": "52834",
+      "minhngoc": "52834"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G2",
+      "index": 1,
+      "ttxs": "70829",
+      "minhngoc": "70829"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "G1",
+      "index": 1,
+      "ttxs": "73640",
+      "minhngoc": "73640"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Long An",
+      "grade": "DB",
+      "index": 1,
+      "ttxs": "762287",
+      "minhngoc": "762287"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G8",
+      "index": 1,
+      "ttxs": "16",
+      "minhngoc": "16"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G7",
+      "index": 1,
+      "ttxs": "475",
+      "minhngoc": "475"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G6",
+      "index": 1,
+      "ttxs": "1358",
+      "minhngoc": "1358"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G6",
+      "index": 2,
+      "ttxs": "7803",
+      "minhngoc": "7803"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G6",
+      "index": 3,
+      "ttxs": "8298",
+      "minhngoc": "8298"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G5",
+      "index": 1,
+      "ttxs": "9941",
+      "minhngoc": "9941"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G4",
+      "index": 1,
+      "ttxs": "93283",
+      "minhngoc": "93283"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G4",
+      "index": 2,
+      "ttxs": "67701",
+      "minhngoc": "67701"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G4",
+      "index": 3,
+      "ttxs": "57587",
+      "minhngoc": "57587"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G4",
+      "index": 4,
+      "ttxs": "25297",
+      "minhngoc": "25297"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G4",
+      "index": 5,
+      "ttxs": "58636",
+      "minhngoc": "58636"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G4",
+      "index": 6,
+      "ttxs": "06546",
+      "minhngoc": "06546"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G4",
+      "index": 7,
+      "ttxs": "94900",
+      "minhngoc": "94900"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G3",
+      "index": 1,
+      "ttxs": "88229",
+      "minhngoc": "88229"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G3",
+      "index": 2,
+      "ttxs": "04818",
+      "minhngoc": "04818"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G2",
+      "index": 1,
+      "ttxs": "14299",
+      "minhngoc": "14299"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "G1",
+      "index": 1,
+      "ttxs": "10558",
+      "minhngoc": "10558"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Bình Phước",
+      "grade": "DB",
+      "index": 1,
+      "ttxs": "763246",
+      "minhngoc": "763246"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G8",
+      "index": 1,
+      "ttxs": "52",
+      "minhngoc": "52"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G7",
+      "index": 1,
+      "ttxs": "484",
+      "minhngoc": "484"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G6",
+      "index": 1,
+      "ttxs": "1512",
+      "minhngoc": "1512"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G6",
+      "index": 2,
+      "ttxs": "5918",
+      "minhngoc": "5918"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G6",
+      "index": 3,
+      "ttxs": "0028",
+      "minhngoc": "0028"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G5",
+      "index": 1,
+      "ttxs": "7633",
+      "minhngoc": "7633"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G4",
+      "index": 1,
+      "ttxs": "91819",
+      "minhngoc": "91819"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G4",
+      "index": 2,
+      "ttxs": "95000",
+      "minhngoc": "95000"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G4",
+      "index": 3,
+      "ttxs": "74253",
+      "minhngoc": "74253"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G4",
+      "index": 4,
+      "ttxs": "89730",
+      "minhngoc": "89730"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G4",
+      "index": 5,
+      "ttxs": "40326",
+      "minhngoc": "40326"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G4",
+      "index": 6,
+      "ttxs": "02864",
+      "minhngoc": "02864"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G4",
+      "index": 7,
+      "ttxs": "81117",
+      "minhngoc": "81117"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G3",
+      "index": 1,
+      "ttxs": "15853",
+      "minhngoc": "15853"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G3",
+      "index": 2,
+      "ttxs": "22535",
+      "minhngoc": "22535"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G2",
+      "index": 1,
+      "ttxs": "59570",
+      "minhngoc": "59570"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "G1",
+      "index": 1,
+      "ttxs": "16373",
+      "minhngoc": "16373"
+    },
+    {
+      "date": "2026-11-28",
+      "station": "Hậu Giang",
+      "grade": "DB",
+      "index": 1,
+      "ttxs": "750118",
+      "minhngoc": "750118"
+    }
+  ]
+}
