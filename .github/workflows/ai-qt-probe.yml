@@ -36,7 +36,9 @@ jobs:
                   return v if isinstance(v,str) and re.fullmatch(r'[a-zA-Z0-9_.-]{1,80}',v) and key not in v else None
               msg=str(err.get('message','')).lower()
               categories=[s for s in ('region','country','permission','model','organization','project','blocked','quota','rate limit','api key','policy','cloudflare') if s in msg]
-              result={'http':e.code,'reply_ok':False,'error_code':safe(err.get('code')),'error_type':safe(err.get('type')),'diagnostic_categories':categories,'json_error':bool(err)}
+              body_lower=raw.decode('utf-8','replace').lower()
+              markers=[s for s in ('cloudflare','access denied','request blocked','forbidden','unsupported country','proxy','security policy','error 1020','error 1010') if s in body_lower]
+              result={'http':e.code,'reply_ok':False,'error_code':safe(err.get('code')),'error_type':safe(err.get('type')),'diagnostic_categories':categories,'json_error':bool(err),'body_markers':markers,'content_type':e.headers.get_content_type(),'cloudflare_ray_present':bool(e.headers.get('cf-ray')),'proxy_header_present':bool(e.headers.get('via')),'body_bytes':len(raw)}
           print(json.dumps(result))
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(json.dumps(result)+'\n')
           if not result['reply_ok']: raise SystemExit(1)
