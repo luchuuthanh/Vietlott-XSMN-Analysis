@@ -1,0 +1,33 @@
+name: AI-QT Groq probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ai-qt-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Single free-plan connectivity test
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          key=os.getenv('GROQ_API_KEY')
+          if not key: raise SystemExit('Missing GROQ_API_KEY')
+          body={'model':'openai/gpt-oss-20b','messages':[{'role':'user','content':'Reply with OK only.'}],'max_completion_tokens':128}
+          req=urllib.request.Request('https://api.groq.com/openai/v1/chat/completions',data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  data=json.load(r)
+                  result={'http':r.status,'model':data.get('model'),'usage':data.get('usage'),'reply_ok':(data.get('choices') or [{}])[0].get('message',{}).get('content','').strip()=='OK'}
+          except urllib.error.HTTPError as e:
+              result={'http':e.code,'reply_ok':False}
+          print(json.dumps(result))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(json.dumps(result)+'\n')
+          if not result['reply_ok']: raise SystemExit(1)
+          PY
