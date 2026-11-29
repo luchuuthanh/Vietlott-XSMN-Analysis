@@ -1,0 +1,29 @@
+name: AI-QT Groq probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: vars.AI_QT_GROQ_FREE_VERIFIED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline safety and live Groq probe
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python research/ai_qt01/providers.py
+          python - <<'PY'
+          import os,json,sys
+          from research.ai_qt01.providers import probe
+          if not os.getenv('GROQ_API_KEY'):
+              sys.exit('Missing repository secret GROQ_API_KEY')
+          result=probe('groq','openai/gpt-oss-20b',approved_free=True)
+          print(json.dumps(result))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write(json.dumps(result)+'\n')
+          if result.get('status')!='response_received' or result.get('api_error'):
+              sys.exit(1)
+          PY
