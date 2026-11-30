@@ -111,7 +111,7 @@
       {
         "url": "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-01-12-2026.html",
         "status": "FETCH_ERROR",
-        "error": "404 Client Error: Not Found for url: https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-1-12-2026.html"
+        "error": "HTTPSConnectionPool(host='ketqua77.com', port=443): Read timed out. (read timeout=18)"
       },
       {
         "url": "https://kqxs.wiki/xsmn-01-12-2026",
@@ -238,7 +238,7 @@
       {
         "url": "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-01-12-2026.html",
         "status": "FETCH_ERROR",
-        "error": "404 Client Error: Not Found for url: https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-1-12-2026.html"
+        "error": "HTTPSConnectionPool(host='ketqua77.com', port=443): Read timed out. (read timeout=18)"
       },
       {
         "url": "https://kqxs.wiki/xsmn-01-12-2026",
@@ -365,7 +365,7 @@
       {
         "url": "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-01-12-2026.html",
         "status": "FETCH_ERROR",
-        "error": "404 Client Error: Not Found for url: https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-1-12-2026.html"
+        "error": "HTTPSConnectionPool(host='ketqua77.com', port=443): Read timed out. (read timeout=18)"
       },
       {
         "url": "https://kqxs.wiki/xsmn-01-12-2026",
@@ -386,8 +386,8 @@
   },
   "source_errors": [
     "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html: browser fallback incomplete: Page.goto: net::ERR_CERT_DATE_INVALID at https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html\nCall log:\n  - navigating to \"https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html\", waiting until \"domcontentloaded\"\n",
-    "https://xosodaiphatvn.com/kqxsmn/01-12-2026: browser fallback incomplete: Command '['tesseract', 'xsmn_independent_audit/2026-12-01/xosodaiphatvn.com-a57d8aab7e.png', 'stdout', '-l', 'vie+eng', '--psm', '6']' timed out after 25 seconds",
-    "https://kqxs.wiki/xsmn-01-12-2026: browser fallback incomplete: Command '['tesseract', 'xsmn_independent_audit/2026-12-01/kqxs.wiki-4db83ae313.png', 'stdout', '-l', 'vie+eng', '--psm', '6']' timed out after 25 seconds",
+    "https://xosodaiphatvn.com/kqxsmn/01-12-2026: browser fallback incomplete: screenshot_ocr",
+    "https://kqxs.wiki/xsmn-01-12-2026: browser fallback incomplete: screenshot_ocr",
     "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html: HTTPSConnectionPool(host='www.minhngoc.net.vn', port=443): Max retries exceeded with url: /free/kqxs/mien-nam/01-12-2026.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))",
     "https://www.xsmn.net/kqxs-ngay-01-12-2026: incomplete station/prize parse []",
     "https://xskt.net/xsmn/01-12-2026: incomplete station/prize parse []",
@@ -397,7 +397,7 @@
     "https://xosodaiphatvn.com/kqxsmn/01-12-2026: incomplete station/prize parse []",
     "https://kqxsmn.net/xsmn/01-12-2026.html: incomplete station/prize parse []",
     "https://www.xoso.net/kqxs/mien-nam/01-12-2026.html: incomplete station/prize parse []",
-    "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-01-12-2026.html: 404 Client Error: Not Found for url: https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-1-12-2026.html",
+    "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-01-12-2026.html: HTTPSConnectionPool(host='ketqua77.com', port=443): Read timed out. (read timeout=18)",
     "https://kqxs.wiki/xsmn-01-12-2026: incomplete station/prize parse []"
   ],
   "source_urls": [
@@ -415,7 +415,7 @@
   ],
   "capture_methods": {
     "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html": "browser_failed",
-    "https://xosodaiphatvn.com/kqxsmn/01-12-2026": "browser_failed",
-    "https://kqxs.wiki/xsmn-01-12-2026": "browser_failed"
+    "https://xosodaiphatvn.com/kqxsmn/01-12-2026": "screenshot_ocr",
+    "https://kqxs.wiki/xsmn-01-12-2026": "screenshot_ocr"
   }
 }
