@@ -1,0 +1,7 @@
+# BG-OPT01 — approved 2026-11-30
+Scope: Bingo18 only; VL-QA01 remains separate and existing audit records must be preserved. No main writes, paid services or production release.
+Priority: legality and safety > data preservation > branch isolation > evidence > speed.
+BG-01: read-only UI and legacy regression. BG-02: verify official source terms, cadence and free runtime before enabling collection; target 360 seconds, no live requests until verified. BG-03: separate synthetic database, reject public writes until provenance verified; test exact committed code. QA independently checks isolation and regression; GM coordinates; PA reports.
+GM-06/07 consolidated: at most two method changes per run; after three failures escalate, at most one upgrade per role per day; preserve stable version and revert only own research changes if regression proven. High-risk changes require owner approval. Save checkpoint, evidence and next step; no repeated empty reports.
+AI oversight remains hourly. Collector is separate, not an AI automation. No assumption that scheduled execution guarantees six-minute timing.
+Checkpoint: existing store blob 9d5f8453123275f3fdd9a7d0c4b7463031e9914d and checkpoint blob a1033f82f07601aac7a028660e9d52a01e372d55 read from research/bingo18. Public ingestion currently fail-closed. Source terms, runtime, UI regression, exact-file tests and independent QA remain pending. No production data touched.
