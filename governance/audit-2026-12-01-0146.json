@@ -1,0 +1,21 @@
+{
+  "time": "2026-12-01T01:46:30+07:00",
+  "script_blob": "1cdd6e4ecbfa00d59d42e23ecd3c380119be61ca",
+  "tasks_blob": "df0ede942dcfeb88e6cf62bc303f57e76898a277",
+  "method": "Python audit() executed on projection of actual task fields; script blob verified locally; not CLI execution",
+  "issues": [
+    "missing_assigned_at",
+    "missing_accepted_at",
+    "missing_started_at",
+    "missing_evidence",
+    "overdue"
+  ],
+  "affected": [
+    "XSMN-01",
+    "XSMN-02"
+  ],
+  "escalate_to": "AI-PA",
+  "reference_csv_blob": "76d078b218f40d8e5b1a0625b7967b3d1dc12540",
+  "reference_rows": 72,
+  "next": "Verify source tables and canonical; OCR not yet executed"
+}
