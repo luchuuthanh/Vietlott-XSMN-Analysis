@@ -2,6 +2,8 @@
 from datetime import datetime
 
 def audit(rows, first, last):
+    if type(first) is not int or type(last) is not int or first < 1 or last < first:
+        return [("invalid_range", (first, last))]
     seen = {}
     issues = []
     times = {}
@@ -58,7 +60,11 @@ def selftest():
     assert ("invalid_time",2) in audit([a,dict(b,time=123)],1,2)
     assert audit([dict(a,time=None)],1,1)==[]
     assert ("cadence_review",1) in audit([a,dict(b,time="2025-12-31T10:00:00+07:00")],1,2)
-    print("14 synthetic assertions passed; not source QA")
+    assert audit([],2,1)==[("invalid_range",(2,1))]
+    assert audit([],0,1)==[("invalid_range",(0,1))]
+    assert audit([],True,1)==[("invalid_range",(True,1))]
+    assert audit([],1,"2")==[("invalid_range",(1,"2"))]
+    print("18 synthetic assertions passed; not source QA")
 
 if __name__ == "__main__":
     selftest()
