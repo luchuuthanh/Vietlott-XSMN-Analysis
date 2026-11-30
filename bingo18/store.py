@@ -20,16 +20,16 @@ class Archive:
             # A caller-supplied flag is not evidence of provenance.
             raise ValueError("public ingestion disabled pending official source verification")
         raw = json.dumps(payload,sort_keys=True,ensure_ascii=False,allow_nan=False)
-        old = self.db.execute("SELECT published,payload FROM draws WHERE mode=? AND draw_id=?",(self.mode,draw_id)).fetchone()
-        if old:
-            if old == (published,raw):
-                return "duplicate"
-            with self.db:
-                self.db.execute("INSERT INTO conflicts VALUES (?,?,?,?,?,?,?)", (self.mode,draw_id,published,raw,source,*old))
-            return "conflict"
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            old = self.db.execute("SELECT published,payload FROM draws WHERE mode=? AND draw_id=?",(self.mode,draw_id)).fetchone()
+            if old:
+                if old == (published,raw):
+                    return "duplicate"
+                self.db.execute("INSERT INTO conflicts VALUES (?,?,?,?,?,?,?)", (self.mode,draw_id,published,raw,source,*old))
+                return "conflict"
             self.db.execute("INSERT INTO draws VALUES (?,?,?,?,?)",(self.mode,draw_id,published,raw,source))
-        return "inserted"
+            return "inserted"
     def conflicts(self):
         return self.db.execute("SELECT draw_id,published,payload,source,original_published,original_payload FROM conflicts WHERE mode=? ORDER BY rowid",(self.mode,)).fetchall()
     def rows(self):
