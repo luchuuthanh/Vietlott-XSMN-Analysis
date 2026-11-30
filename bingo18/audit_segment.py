@@ -16,7 +16,10 @@ def audit(rows, first, last):
     seen = {}
     issues = []
     times = {}
-    for row in rows:
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            issues.append(("invalid_row", index))
+            continue
         key = normalize_id(row.get("id"))
         if type(key) is not int or not first <= key <= last:
             issues.append(("invalid_id", row.get("id")))
@@ -79,7 +82,10 @@ def selftest():
     assert c["id"]=="0182104"
     assert ("missing",182105) in audit([c],"0182104","0182105")
     assert ("invalid_id","01821x4") in audit([dict(c,id="01821x4")],"0182104","0182104")
-    print("22 synthetic assertions passed; not source QA")
+    assert audit([None],1,1)==[("invalid_row",0),("missing",1)]
+    assert audit([None,a,b],1,2)==[("invalid_row",0)]
+    assert audit([[],a,"bad",b,42],1,2)==[("invalid_row",0),("invalid_row",2),("invalid_row",4)]
+    print("25 synthetic assertions passed; not source QA")
 
 if __name__ == "__main__":
     selftest()
