@@ -4,6 +4,7 @@ from datetime import datetime
 def audit(rows, first, last):
     seen = {}
     issues = []
+    times = {}
     for row in rows:
         key = row.get("id")
         if type(key) is not int or not first <= key <= last:
@@ -13,6 +14,15 @@ def audit(rows, first, last):
             issues.append(("duplicate" if seen[key] == row else "conflict", key))
             continue
         seen[key] = row
+        stamp = row.get("time")
+        if stamp is not None:
+            try:
+                parsed = datetime.fromisoformat(stamp)
+                if parsed.utcoffset() is None:
+                    raise ValueError("timezone required")
+                times[key] = parsed
+            except (ValueError, TypeError):
+                issues.append(("invalid_time", key))
         nums = row.get("numbers")
         if not isinstance(nums, list) or len(nums) != 3 or any(type(n) is not int or not 1 <= n <= 6 for n in nums):
             issues.append(("invalid_numbers", key))
@@ -24,17 +34,11 @@ def audit(rows, first, last):
     for key in sorted(seen):
         if key + 1 not in seen:
             continue
-        a, b = seen[key].get("time"), seen[key+1].get("time")
-        if not a or not b:
+        if key not in times or key+1 not in times:
             continue
-        try:
-            x, y = datetime.fromisoformat(a), datetime.fromisoformat(b)
-            if x.tzinfo is None or y.tzinfo is None:
-                raise ValueError("timezone required")
-            if x.date() == y.date() and (y-x).total_seconds() != 360:
-                issues.append(("cadence_review", key))
-        except (ValueError, TypeError):
-            issues.append(("invalid_time", key))
+        x, y = times[key], times[key+1]
+        if y <= x or (x.date() == y.date() and (y-x).total_seconds() != 360):
+            issues.append(("cadence_review", key))
     return issues
 
 def selftest():
@@ -48,7 +52,13 @@ def selftest():
     assert ("invalid_numbers",1) in audit([dict(a,numbers=[0,2,3]),b],1,2)
     assert ("cadence_review",1) in audit([a,dict(b,time="2026-01-01T10:07:00+07:00")],1,2)
     assert audit([a,b],1,2)==[]
-    print("8 synthetic assertions passed; not source QA")
+    assert ("invalid_time",1) in audit([dict(a,time="bad")],1,1)
+    assert ("invalid_time",1) in audit([dict(a,time="")],1,1)
+    assert ("invalid_time",1) in audit([dict(a,time="2026-01-01T10:00:00")],1,1)
+    assert ("invalid_time",2) in audit([a,dict(b,time=123)],1,2)
+    assert audit([dict(a,time=None)],1,1)==[]
+    assert ("cadence_review",1) in audit([a,dict(b,time="2025-12-31T10:00:00+07:00")],1,2)
+    print("14 synthetic assertions passed; not source QA")
 
 if __name__ == "__main__":
     selftest()
