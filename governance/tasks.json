@@ -6,7 +6,19 @@
     "manager": "AI03",
     "auditor": "AI04",
     "status": "OPEN",
-    "remaining": "Verify canonical 72 rows, duplicates and independent sources"
+    "remaining": "Verify canonical 72 rows, duplicates and independent sources",
+    "deadline": "2026-11-29T15:30:00+07:00",
+    "assigned_at": null,
+    "accepted_at": null,
+    "started_at": null,
+    "evidence": [],
+    "escalation": {
+      "status": "OVERDUE",
+      "responsible": "AI-PA",
+      "next_action": "Execute local verification; record actual tool output or exact blocker"
+    },
+    "handover": null,
+    "acceptance": null
   },
   {
     "id": "XSMN-02",
@@ -15,6 +27,18 @@
     "manager": "AI03",
     "auditor": "AI04",
     "status": "OPEN",
-    "remaining": "Validate reference provenance, fix OCR, two sources 72/72"
+    "remaining": "Validate reference provenance, fix OCR, two sources 72/72",
+    "deadline": "2026-11-29T15:30:00+07:00",
+    "assigned_at": null,
+    "accepted_at": null,
+    "started_at": null,
+    "evidence": [],
+    "escalation": {
+      "status": "OVERDUE",
+      "responsible": "AI-PA",
+      "next_action": "Execute local verification; record actual tool output or exact blocker"
+    },
+    "handover": null,
+    "acceptance": null
   }
 ]
