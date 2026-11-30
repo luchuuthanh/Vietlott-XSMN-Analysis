@@ -12,6 +12,41 @@ st.set_page_config(page_title="Vietlott Analysis Lab", page_icon="🎯", layout=
 st.title("🎯 VIETLOTT ANALYSIS LAB")
 st.caption("Phân tích Power 6/55, Mega 6/45 và Lotto 5/35. Với Power 6/55, 6 số chính và số đặc biệt được thống kê riêng; số đặc biệt không tham gia tần suất 6 số chính.")
 
+# Bingo18 is isolated from the legacy ticket analysis and never reads fixtures.
+selected = st.sidebar.selectbox("Loại vé", ["MEGA645", "POWER535", "POWER655", "BINGO18"])
+if selected == "BINGO18":
+    import json
+    import sqlite3
+    from pathlib import Path
+    st.subheader("Bingo18")
+    st.info("Nguồn Vietlott chưa được xác minh. Chưa bật thu thập trực tiếp.")
+    live, history = st.tabs(["Trực tiếp", "Lịch sử"])
+    archive = Path(__file__).resolve().parent / "bingo18" / "archive.sqlite3"
+    rows = []
+    if archive.is_file():
+        try:
+            with sqlite3.connect(archive.as_uri() + "?mode=ro", uri=True) as db:
+                rows = db.execute("SELECT draw_id,published,payload,source FROM draws WHERE mode=? ORDER BY published DESC,draw_id DESC", ("public",)).fetchall()
+        except sqlite3.Error:
+            st.warning("Không đọc được kho kết quả công khai.")
+    with live:
+        st.caption("Kết quả công khai gần nhất đã lưu; không phải luồng trực tiếp.")
+        if rows:
+            draw_id, published, payload, source = rows[0]
+            st.write(f"Kỳ {draw_id} · {published}")
+            st.json(json.loads(payload))
+            st.caption(source)
+        else:
+            st.info("Chưa có kết quả công khai đã xác minh.")
+    with history:
+        if not rows:
+            st.caption("Chưa có lịch sử công khai.")
+        for draw_id, published, payload, source in rows[:100]:
+            with st.expander(f"Kỳ {draw_id} · {published}"):
+                st.json(json.loads(payload))
+                st.caption(source)
+    st.stop()
+
 with st.sidebar:
     st.header("Nguồn dữ liệu")
     upload = st.file_uploader("Tải CSV lịch sử Vietlott", type=["csv"])
@@ -27,7 +62,9 @@ try:
     if not games:
         st.warning("Chưa có dữ liệu Vietlott.")
         st.stop()
-    selected = st.sidebar.selectbox("Loại vé", games)
+    if selected not in games:
+        st.warning("Chưa có dữ liệu cho loại vé đã chọn.")
+        st.stop()
     data = raw[raw["game"] == selected].copy()
     is_535 = selected == "POWER535"
     cols = ["n1", "n2", "n3", "n4", "n5"] if is_535 else ["n1", "n2", "n3", "n4", "n5", "n6"]
