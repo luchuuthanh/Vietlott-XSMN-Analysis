@@ -1,16 +1,25 @@
 """Offline structural audit only; no network or public ingestion."""
 from datetime import datetime
 
+def normalize_id(value):
+    if type(value) is int:
+        return value
+    if isinstance(value, str) and len(value) == 7 and value.isascii() and value.isdecimal():
+        return int(value)
+    return None
+
 def audit(rows, first, last):
+    original_bounds = (first, last)
+    first, last = normalize_id(first), normalize_id(last)
     if type(first) is not int or type(last) is not int or first < 1 or last < first:
-        return [("invalid_range", (first, last))]
+        return [("invalid_range", original_bounds)]
     seen = {}
     issues = []
     times = {}
     for row in rows:
-        key = row.get("id")
+        key = normalize_id(row.get("id"))
         if type(key) is not int or not first <= key <= last:
-            issues.append(("invalid_id", key))
+            issues.append(("invalid_id", row.get("id")))
             continue
         if key in seen:
             issues.append(("duplicate" if seen[key] == row else "conflict", key))
@@ -64,7 +73,13 @@ def selftest():
     assert audit([],0,1)==[("invalid_range",(0,1))]
     assert audit([],True,1)==[("invalid_range",(True,1))]
     assert audit([],1,"2")==[("invalid_range",(1,"2"))]
-    print("18 synthetic assertions passed; not source QA")
+    c = dict(a, id="0182104")
+    d = dict(b, id="0182105")
+    assert audit([c,d],"0182104","0182105")==[]
+    assert c["id"]=="0182104"
+    assert ("missing",182105) in audit([c],"0182104","0182105")
+    assert ("invalid_id","01821x4") in audit([dict(c,id="01821x4")],"0182104","0182104")
+    print("22 synthetic assertions passed; not source QA")
 
 if __name__ == "__main__":
     selftest()
