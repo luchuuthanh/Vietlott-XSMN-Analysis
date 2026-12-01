@@ -1,0 +1,38 @@
+name: Bingo18 isolated smoke
+on:
+  push:
+    branches: [research/bingo18]
+    paths: ['.github/workflows/bingo18-isolated-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check streamlit pandas
+      - name: Test isolated Bingo18 UI block
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          from streamlit.testing.v1 import AppTest
+          tree = ast.parse(Path("app.py").read_text())
+          selector = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "selected" for t in n.targets))
+          block = tree.body[tree.body.index(selector)+1]
+          assert isinstance(block, ast.If)
+          code = "import streamlit as st\n" + ast.unparse(selector) + "\n" + ast.unparse(block) + "\n"
+          at = AppTest.from_string(code).run()
+          assert not at.exception
+          assert set(at.sidebar.selectbox[0].options) == {"MEGA645","POWER535","POWER655","BINGO18"}
+          at.sidebar.selectbox[0].select("BINGO18").run()
+          assert not at.exception
+          assert [t.label for t in at.tabs] == ["Trực tiếp","Lịch sử"]
+          assert any("Chưa có kết quả công khai" in x.value for x in at.info)
+          assert any("Chưa có lịch sử công khai" in x.value for x in at.caption)
+          print("Isolated UI smoke passed; not full app or iPhone QA")
+          PY
