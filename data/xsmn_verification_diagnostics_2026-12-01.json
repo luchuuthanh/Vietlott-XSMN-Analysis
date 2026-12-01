@@ -5,8 +5,18 @@
     "baclieu": [
       {
         "url": "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html",
-        "status": "FETCH_ERROR",
-        "error": "HTTPSConnectionPool(host='www.minhngoc.net.vn', port=443): Max retries exceeded with url: /free/kqxs/mien-nam/01-12-2026.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))"
+        "status": "INCOMPLETE",
+        "prizes_found": {
+          "DB": 0,
+          "G1": 0,
+          "G2": 0,
+          "G3": 0,
+          "G4": 0,
+          "G5": 0,
+          "G6": 0,
+          "G7": 0,
+          "G8": 0
+        }
       },
       {
         "url": "https://www.xsmn.net/kqxs-ngay-01-12-2026",
@@ -60,8 +70,18 @@
       },
       {
         "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-nam/01-12-2026.html",
-        "status": "FETCH_ERROR",
-        "error": "HTTPSConnectionPool(host='www.minhngoc.net.vn', port=443): Max retries exceeded with url: /ket-qua-xo-so/mien-nam/01-12-2026.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))"
+        "status": "INCOMPLETE",
+        "prizes_found": {
+          "DB": 0,
+          "G1": 0,
+          "G2": 0,
+          "G3": 0,
+          "G4": 0,
+          "G5": 0,
+          "G6": 0,
+          "G7": 0,
+          "G8": 0
+        }
       },
       {
         "url": "https://xosodaiphatvn.com/kqxsmn/01-12-2026",
@@ -132,8 +152,18 @@
     "bentre": [
       {
         "url": "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html",
-        "status": "FETCH_ERROR",
-        "error": "HTTPSConnectionPool(host='www.minhngoc.net.vn', port=443): Max retries exceeded with url: /free/kqxs/mien-nam/01-12-2026.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))"
+        "status": "INCOMPLETE",
+        "prizes_found": {
+          "DB": 0,
+          "G1": 0,
+          "G2": 0,
+          "G3": 0,
+          "G4": 0,
+          "G5": 0,
+          "G6": 0,
+          "G7": 0,
+          "G8": 0
+        }
       },
       {
         "url": "https://www.xsmn.net/kqxs-ngay-01-12-2026",
@@ -187,8 +217,18 @@
       },
       {
         "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-nam/01-12-2026.html",
-        "status": "FETCH_ERROR",
-        "error": "HTTPSConnectionPool(host='www.minhngoc.net.vn', port=443): Max retries exceeded with url: /ket-qua-xo-so/mien-nam/01-12-2026.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))"
+        "status": "INCOMPLETE",
+        "prizes_found": {
+          "DB": 0,
+          "G1": 0,
+          "G2": 0,
+          "G3": 0,
+          "G4": 0,
+          "G5": 0,
+          "G6": 0,
+          "G7": 0,
+          "G8": 0
+        }
       },
       {
         "url": "https://xosodaiphatvn.com/kqxsmn/01-12-2026",
@@ -259,8 +299,18 @@
     "vungtau": [
       {
         "url": "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html",
-        "status": "FETCH_ERROR",
-        "error": "HTTPSConnectionPool(host='www.minhngoc.net.vn', port=443): Max retries exceeded with url: /free/kqxs/mien-nam/01-12-2026.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))"
+        "status": "INCOMPLETE",
+        "prizes_found": {
+          "DB": 0,
+          "G1": 0,
+          "G2": 0,
+          "G3": 0,
+          "G4": 0,
+          "G5": 0,
+          "G6": 0,
+          "G7": 0,
+          "G8": 0
+        }
       },
       {
         "url": "https://www.xsmn.net/kqxs-ngay-01-12-2026",
@@ -314,8 +364,18 @@
       },
       {
         "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-nam/01-12-2026.html",
-        "status": "FETCH_ERROR",
-        "error": "HTTPSConnectionPool(host='www.minhngoc.net.vn', port=443): Max retries exceeded with url: /ket-qua-xo-so/mien-nam/01-12-2026.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))"
+        "status": "INCOMPLETE",
+        "prizes_found": {
+          "DB": 0,
+          "G1": 0,
+          "G2": 0,
+          "G3": 0,
+          "G4": 0,
+          "G5": 0,
+          "G6": 0,
+          "G7": 0,
+          "G8": 0
+        }
       },
       {
         "url": "https://xosodaiphatvn.com/kqxsmn/01-12-2026",
@@ -385,15 +445,15 @@
     ]
   },
   "source_errors": [
-    "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html: browser fallback incomplete: Page.goto: net::ERR_CERT_DATE_INVALID at https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html\nCall log:\n  - navigating to \"https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html\", waiting until \"domcontentloaded\"\n",
+    "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html: browser fallback incomplete: Command '['tesseract', 'xsmn_independent_audit/2026-12-01/www.minhngoc.net.vn-7828b7c81c.png', 'stdout', '-l', 'vie+eng', '--psm', '6']' timed out after 25 seconds",
     "https://xosodaiphatvn.com/kqxsmn/01-12-2026: browser fallback incomplete: Command '['tesseract', 'xsmn_independent_audit/2026-12-01/xosodaiphatvn.com-a57d8aab7e.png', 'stdout', '-l', 'vie+eng', '--psm', '6']' timed out after 25 seconds",
     "https://kqxs.wiki/xsmn-01-12-2026: browser fallback incomplete: Command '['tesseract', 'xsmn_independent_audit/2026-12-01/kqxs.wiki-4db83ae313.png', 'stdout', '-l', 'vie+eng', '--psm', '6']' timed out after 25 seconds",
-    "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html: HTTPSConnectionPool(host='www.minhngoc.net.vn', port=443): Max retries exceeded with url: /free/kqxs/mien-nam/01-12-2026.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))",
+    "https://www.minhngoc.net.vn/free/kqxs/mien-nam/01-12-2026.html: incomplete station/prize parse []",
     "https://www.xsmn.net/kqxs-ngay-01-12-2026: incomplete station/prize parse []",
     "https://xskt.net/xsmn/01-12-2026: incomplete station/prize parse []",
     "https://kqsx.vn/ket-qua-ngay/xsmn-01-12-2026: incomplete station/prize parse []",
     "https://xosotin.net/ket-qua/xsmn/01-12-2026.html: 525 Server Error: <none> for url: https://xosotin.net/ket-qua/xsmn/01-12-2026.html",
-    "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-nam/01-12-2026.html: HTTPSConnectionPool(host='www.minhngoc.net.vn', port=443): Max retries exceeded with url: /ket-qua-xo-so/mien-nam/01-12-2026.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))",
+    "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-nam/01-12-2026.html: incomplete station/prize parse []",
     "https://xosodaiphatvn.com/kqxsmn/01-12-2026: incomplete station/prize parse []",
     "https://kqxsmn.net/xsmn/01-12-2026.html: incomplete station/prize parse []",
     "https://www.xoso.net/kqxs/mien-nam/01-12-2026.html: incomplete station/prize parse []",
