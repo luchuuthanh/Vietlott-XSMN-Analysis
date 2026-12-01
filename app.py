@@ -15,36 +15,15 @@ st.caption("Phân tích Power 6/55, Mega 6/45 và Lotto 5/35. Với Power 6/55, 
 # Bingo18 is isolated from the legacy ticket analysis and never reads fixtures.
 selected = st.sidebar.selectbox("Loại vé", ["MEGA645", "POWER535", "POWER655", "BINGO18"])
 if selected == "BINGO18":
-    import json
-    import sqlite3
-    from pathlib import Path
     st.subheader("Bingo18")
     st.info("Nguồn Vietlott chưa được xác minh. Chưa bật thu thập trực tiếp.")
     live, history = st.tabs(["Trực tiếp", "Lịch sử"])
-    archive = Path(__file__).resolve().parent / "bingo18" / "archive.sqlite3"
-    rows = []
-    if archive.is_file():
-        try:
-            with sqlite3.connect(archive.as_uri() + "?mode=ro", uri=True) as db:
-                rows = db.execute("SELECT draw_id,published,payload,source FROM draws WHERE mode=? ORDER BY published DESC,draw_id DESC", ("public",)).fetchall()
-        except sqlite3.Error:
-            st.warning("Không đọc được kho kết quả công khai.")
+    # Fail closed at display boundary as well as ingestion: a public mode
+    # label in SQLite is not proof of official provenance.
     with live:
-        st.caption("Kết quả công khai gần nhất đã lưu; không phải luồng trực tiếp.")
-        if rows:
-            draw_id, published, payload, source = rows[0]
-            st.write(f"Kỳ {draw_id} · {published}")
-            st.json(json.loads(payload))
-            st.caption(source)
-        else:
-            st.info("Chưa có kết quả công khai đã xác minh.")
+        st.info("Chưa có kết quả công khai đã xác minh.")
     with history:
-        if not rows:
-            st.caption("Chưa có lịch sử công khai.")
-        for draw_id, published, payload, source in rows[:100]:
-            with st.expander(f"Kỳ {draw_id} · {published}"):
-                st.json(json.loads(payload))
-                st.caption(source)
+        st.caption("Chưa có lịch sử công khai đã xác minh.")
     st.stop()
 
 with st.sidebar:
