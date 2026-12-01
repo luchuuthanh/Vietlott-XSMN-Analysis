@@ -1,0 +1,46 @@
+name: Bingo18 full app offline regression
+on:
+  push:
+    branches: [research/bingo18]
+    paths: ['.github/workflows/bingo18-full-regression.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install streamlit==1.67.0 pandas numpy requests plotly
+      - name: Full app with synthetic inputs
+        run: |
+          python - <<'PY'
+          import sys
+          from unittest.mock import patch
+          import pandas as pd
+          from streamlit.testing.v1 import AppTest
+          import data_sources, lotto535_analyzer
+          def fixture(game):
+              return pd.DataFrame([dict(game=game, draw_id=str(i+1), date=pd.Timestamp('2020-01-01')+pd.Timedelta(days=i), n1=1,n2=2,n3=3,n4=4,n5=5,n6=None if game=='POWER535' else 6,special=7 if game!='MEGA645' else None) for i in range(120)])
+          history=[dict(draw_id=str(i+1),date='2020-01-01',main_numbers=[1,2,3,4,5],special=7) for i in range(120)]
+          def deny(*a,**kw):
+              raise AssertionError('network forbidden in fixture test')
+          with patch('requests.sessions.Session.request',side_effect=deny), patch.object(data_sources,'fetch_vietlott',side_effect=fixture) as fetch, patch.object(lotto535_analyzer,'load_draws',return_value=history):
+              for game in ['MEGA645','POWER655','POWER535','BINGO18']:
+                  app=AppTest.from_file('app.py',default_timeout=30)
+                  app.run()
+                  fetch.reset_mock()
+                  app.sidebar.selectbox[0].select(game).run()
+                  assert not app.exception, (game,app.exception)
+                  assert not app.error, (game,app.error)
+                  if game=='BINGO18':
+                      assert fetch.call_count==0
+                      assert [t.label for t in app.tabs]==['Trực tiếp','Lịch sử']
+                  else:
+                      assert len(app.tabs)==6, (game,len(app.tabs))
+                      assert any(m.label=='Số kỳ đã nạp' and m.value=='120' for m in app.metric),game
+                  print('SYNTHETIC full app:',game,'PASS')
+          PY
