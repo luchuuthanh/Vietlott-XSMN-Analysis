@@ -56,3 +56,10 @@ Read BG-OPT01 and checkpoint. Public API run 46789806811 exact head 27123cf05f2b
 
 ## 2026-12-02 09:25 ICT — BG-01 GM-07 follow-up 1/3
 Read BG-OPT01 and checkpoint. Exact recovery commit f1e3b3e run 46790519124 job 143151488830 failed exit 1 at History tab: stSidebarContent intercepts pointer events, sidebar data-collapsed=false. Earlier selector, four options, Bingo18 selection and live message passed before this failure at first viewport; no full viewport PASS. Changed interaction to close sidebar using actual button before history click, assert collapsed, log available button attributes if selector missing; no force click. Commit 045ed2698d725ea5f063448332c7551710c30cfd. CI pending. This is a GM-07 test correction, not a second GM-06 role upgrade. No main, data, collector, production or paid service changes. Physical iPhone and independent QA pending. Next inspect exact run; escalate if third failure.
+
+## 2026-12-02 10:26 ICT — BG-01 GM-06/07 follow-up 2/3
+Exact head 045ed2698d725ea5f063448332c7551710c30cfd run 46794951593 job 143166627566 completed success 09:26:26 ICT. Decoded log:
+2026-12-02T02:26:23.3721784Z okMOBILE EMULATION 375px PASS; isolated UI, not physical iPhone
+2026-12-02T02:26:23.3722209Z MOBILE EMULATION 390px PASS; isolated UI, not physical iPhone
+2026-12-02T02:26:23.3722557Z MOBILE EMULATION 430px PASS; isolated UI, not physical iPhone
+Evidence https://github.com/luchuuthanh/Vietlott-XSMN-Analysis/actions/runs/46794951593/job/143166627566 . Isolated Chromium mobile emulation only; physical iPhone and independent QA pending. Next BG-02 source evidence. No QA-PASS, main, collector, production or paid service changes. Collector R1 requires owner approval.
