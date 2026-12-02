@@ -45,6 +45,13 @@ jobs:
                   page.get_by_role('option',name='BINGO18',exact=True).click()
                   expect(page.get_by_role('tab',name='Trực tiếp')).to_be_visible()
                   expect(page.get_by_text('Chưa có kết quả công khai đã xác minh.')).to_be_visible()
+                  sidebar=page.get_by_test_id('stSidebar')
+                  if sidebar.get_attribute('data-collapsed') == 'false':
+                      close=sidebar.locator('[data-testid="stSidebarCollapseButton"], [data-testid="stCollapseSidebarButton"], [data-testid="stSidebarCollapseControl"], button[aria-label="Close sidebar"], button[aria-label="Collapse sidebar"]').filter(visible=True).first
+                      if close.count() == 0:
+                          print('Sidebar buttons:',sidebar.get_by_role('button').evaluate_all("(els) => els.map(e => ({testid:e.dataset.testid,label:e.getAttribute('aria-label'),title:e.title}))"))
+                      close.click(timeout=10000)
+                      expect(sidebar).to_have_attribute('data-collapsed','true')
                   page.get_by_role('tab',name='Lịch sử').click()
                   expect(page.get_by_text('Chưa có lịch sử công khai đã xác minh.')).to_be_visible()
                   assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
