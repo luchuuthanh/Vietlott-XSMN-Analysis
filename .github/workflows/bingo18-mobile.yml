@@ -1,0 +1,52 @@
+name: Bingo18 mobile viewport offline
+on:
+  push:
+    branches: [research/bingo18]
+    paths: ['.github/workflows/bingo18-mobile.yml']
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install streamlit==1.67.0 playwright
+      - run: python -m playwright install chromium
+      - name: Mobile viewport of exact isolated UI block
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          source=Path('app.py').read_text()
+          block=source[source.index('selected = st.sidebar.selectbox'):source.index('with st.sidebar:')]
+          Path('/tmp/bingo_mobile.py').write_text('import streamlit as st\n'+block)
+          PY
+          streamlit run /tmp/bingo_mobile.py --server.headless true --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false >/tmp/bingo-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8501/_stcore/health && break; sleep 1; done
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width in (375,390,430):
+                  page=browser.new_page(viewport={'width':width,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2)
+                  page.route('**/*',lambda route: route.continue_() if route.request.url.startswith('http://127.0.0.1:8501/') else route.abort())
+                  page.goto('http://127.0.0.1:8501/')
+                  combo=page.get_by_role('combobox')
+                  if not combo.is_visible():
+                      page.get_by_test_id('stSidebarCollapsedControl').click(timeout=15000)
+                  combo.click(timeout=15000)
+                  for game in ('MEGA645','POWER535','POWER655','BINGO18'):
+                      expect(page.get_by_role('option',name=game,exact=True)).to_be_visible()
+                  page.get_by_role('option',name='BINGO18',exact=True).click()
+                  expect(page.get_by_role('tab',name='Trực tiếp')).to_be_visible()
+                  expect(page.get_by_text('Chưa có kết quả công khai đã xác minh.')).to_be_visible()
+                  page.get_by_role('tab',name='Lịch sử').click()
+                  expect(page.get_by_text('Chưa có lịch sử công khai đã xác minh.')).to_be_visible()
+                  assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
+                  print(f'MOBILE EMULATION {width}px PASS; isolated UI, not physical iPhone')
+                  page.close()
+              browser.close()
+          PY
