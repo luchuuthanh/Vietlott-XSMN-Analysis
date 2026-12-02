@@ -115,18 +115,8 @@
       },
       {
         "url": "https://www.xoso.net/kqxs/mien-nam/02-12-2026.html",
-        "status": "INCOMPLETE",
-        "prizes_found": {
-          "DB": 0,
-          "G1": 0,
-          "G2": 0,
-          "G3": 0,
-          "G4": 0,
-          "G5": 0,
-          "G6": 0,
-          "G7": 0,
-          "G8": 0
-        }
+        "status": "FETCH_ERROR",
+        "error": "HTTPSConnectionPool(host='www.xoso.net', port=443): Read timed out. (read timeout=18)"
       },
       {
         "url": "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-02-12-2026.html",
@@ -262,18 +252,8 @@
       },
       {
         "url": "https://www.xoso.net/kqxs/mien-nam/02-12-2026.html",
-        "status": "INCOMPLETE",
-        "prizes_found": {
-          "DB": 0,
-          "G1": 0,
-          "G2": 0,
-          "G3": 0,
-          "G4": 0,
-          "G5": 0,
-          "G6": 0,
-          "G7": 0,
-          "G8": 0
-        }
+        "status": "FETCH_ERROR",
+        "error": "HTTPSConnectionPool(host='www.xoso.net', port=443): Read timed out. (read timeout=18)"
       },
       {
         "url": "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-02-12-2026.html",
@@ -409,18 +389,8 @@
       },
       {
         "url": "https://www.xoso.net/kqxs/mien-nam/02-12-2026.html",
-        "status": "INCOMPLETE",
-        "prizes_found": {
-          "DB": 0,
-          "G1": 0,
-          "G2": 0,
-          "G3": 0,
-          "G4": 0,
-          "G5": 0,
-          "G6": 0,
-          "G7": 0,
-          "G8": 0
-        }
+        "status": "FETCH_ERROR",
+        "error": "HTTPSConnectionPool(host='www.xoso.net', port=443): Read timed out. (read timeout=18)"
       },
       {
         "url": "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-02-12-2026.html",
@@ -456,7 +426,7 @@
     "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-nam/02-12-2026.html: incomplete station/prize parse []",
     "https://xosodaiphatvn.com/kqxsmn/02-12-2026: incomplete station/prize parse []",
     "https://kqxsmn.net/xsmn/02-12-2026.html: incomplete station/prize parse []",
-    "https://www.xoso.net/kqxs/mien-nam/02-12-2026.html: incomplete station/prize parse []",
+    "https://www.xoso.net/kqxs/mien-nam/02-12-2026.html: HTTPSConnectionPool(host='www.xoso.net', port=443): Read timed out. (read timeout=18)",
     "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-02-12-2026.html: 404 Client Error: Not Found for url: https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-2-12-2026.html",
     "https://kqxs.wiki/xsmn-02-12-2026: incomplete station/prize parse []"
   ],
