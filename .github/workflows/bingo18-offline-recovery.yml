@@ -1,0 +1,62 @@
+name: Bingo18 offline recovery verification
+on:
+  push:
+    branches: [research/bingo18]
+    paths: ['.github/workflows/bingo18-offline-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact checkout and offline tests
+        run: |
+          git rev-parse HEAD
+          git hash-object bingo18/store.py bingo18/audit_segment.py
+          python bingo18/store.py
+          python bingo18/audit_segment.py
+          python - <<'PY'
+          import sys, tempfile, pathlib, random
+          sys.path.insert(0, 'bingo18')
+          from store import Archive
+          from audit_segment import audit
+          from datetime import datetime, timedelta, timezone
+          rng = random.Random(20261202)
+          start = datetime(2026,1,1,10,tzinfo=timezone(timedelta(hours=7)))
+          rows = []
+          for i in range(12):
+              nums = [rng.randint(1,6) for _ in range(3)]
+              rows.append(dict(id=f'{i+1:07d}',numbers=nums,total=sum(nums),time=(start+timedelta(minutes=6*i)).isoformat()))
+          with tempfile.TemporaryDirectory() as d:
+              sim = pathlib.Path(d)/'synthetic.sqlite'
+              pub = pathlib.Path(d)/'public.sqlite'
+              a = Archive(sim)
+              def put(a,r):
+                  return a.put(r['id'],r['time'],r,'synthetic')
+              for r in rows[:6]: assert put(a,r)=='inserted'
+              a.db.close()
+              a = Archive(sim)
+              assert len(a.rows())==6
+              assert len(a.missing([r['id'] for r in rows]))==6
+              for r in rows: assert put(a,r) in ('inserted','duplicate')
+              assert len(a.rows())==12
+              assert not a.missing([r['id'] for r in rows])
+              assert put(a,dict(rows[0],total=99))=='conflict'
+              assert len(a.conflicts())==1
+              import json
+              assert audit([json.loads(r[2]) for r in a.rows()],1,12)==[]
+              b=Archive(pub,simulated=False)
+              try:
+                  b.put(rows[0]['id'],rows[0]['time'],rows[0],'synthetic',verified=True)
+              except ValueError as e:
+                  assert 'public ingestion disabled' in str(e)
+              else:
+                  raise AssertionError('public write accepted')
+              assert b.rows()==[]
+              assert Archive(sim,simulated=False).rows()==[]
+              a.db.close()
+              b.db.close()
+          print('SYNTHETIC recovery, replay, conflict, audit and public fail-closed PASS')
+          PY
