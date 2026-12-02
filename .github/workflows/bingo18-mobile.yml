@@ -35,8 +35,10 @@ jobs:
                   page.route('**/*',lambda route: route.continue_() if route.request.url.startswith('http://127.0.0.1:8501/') else route.abort())
                   page.goto('http://127.0.0.1:8501/')
                   combo=page.get_by_role('combobox')
+                  toggle=page.locator('[data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"], [data-testid="collapsedControl"]').filter(visible=True).first
+                  combo.or_(toggle).first.wait_for(state='visible',timeout=30000)
                   if not combo.is_visible():
-                      page.get_by_test_id('stSidebarCollapsedControl').click(timeout=15000)
+                      toggle.click(timeout=15000)
                   combo.click(timeout=15000)
                   for game in ('MEGA645','POWER535','POWER655','BINGO18'):
                       expect(page.get_by_role('option',name=game,exact=True)).to_be_visible()
