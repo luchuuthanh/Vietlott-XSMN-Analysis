@@ -75,8 +75,8 @@
       },
       {
         "url": "https://xosodaiphatvn.com/kqxsmn/03-12-2026",
-        "status": "MATCH",
-        "mismatched_prizes": []
+        "status": "FETCH_ERROR",
+        "error": "HTTPSConnectionPool(host='xosodaiphatvn.com', port=443): Read timed out. (read timeout=18)"
       },
       {
         "url": "https://kqxsmn.net/xsmn/03-12-2026.html",
@@ -202,8 +202,8 @@
       },
       {
         "url": "https://xosodaiphatvn.com/kqxsmn/03-12-2026",
-        "status": "MATCH",
-        "mismatched_prizes": []
+        "status": "FETCH_ERROR",
+        "error": "HTTPSConnectionPool(host='xosodaiphatvn.com', port=443): Read timed out. (read timeout=18)"
       },
       {
         "url": "https://kqxsmn.net/xsmn/03-12-2026.html",
@@ -329,8 +329,8 @@
       },
       {
         "url": "https://xosodaiphatvn.com/kqxsmn/03-12-2026",
-        "status": "MATCH",
-        "mismatched_prizes": []
+        "status": "FETCH_ERROR",
+        "error": "HTTPSConnectionPool(host='xosodaiphatvn.com', port=443): Read timed out. (read timeout=18)"
       },
       {
         "url": "https://kqxsmn.net/xsmn/03-12-2026.html",
@@ -385,11 +385,13 @@
     ]
   },
   "source_errors": [
+    "https://xosodaiphatvn.com/kqxsmn/03-12-2026: browser fallback incomplete: Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://xosodaiphatvn.com/kqxsmn/03-12-2026\", waiting until \"domcontentloaded\"\n",
     "https://www.xsmn.net/kqxs-ngay-03-12-2026: incomplete station/prize parse []",
     "https://xskt.net/xsmn/03-12-2026: incomplete station/prize parse []",
     "https://kqsx.vn/ket-qua-ngay/xsmn-03-12-2026: incomplete station/prize parse []",
     "https://xosotin.net/ket-qua/xsmn/03-12-2026.html: 525 Server Error: <none> for url: https://xosotin.net/ket-qua/xsmn/03-12-2026.html",
     "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-nam/03-12-2026.html: incomplete station/prize parse []",
+    "https://xosodaiphatvn.com/kqxsmn/03-12-2026: HTTPSConnectionPool(host='xosodaiphatvn.com', port=443): Read timed out. (read timeout=18)",
     "https://kqxsmn.net/xsmn/03-12-2026.html: incomplete station/prize parse []",
     "https://www.xoso.net/kqxs/mien-nam/03-12-2026.html: incomplete station/prize parse []",
     "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-03-12-2026.html: incomplete station/prize parse []"
@@ -407,5 +409,7 @@
     "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-03-12-2026.html",
     "https://kqxs.wiki/xsmn-03-12-2026"
   ],
-  "capture_methods": {}
+  "capture_methods": {
+    "https://xosodaiphatvn.com/kqxsmn/03-12-2026": "browser_failed"
+  }
 }
