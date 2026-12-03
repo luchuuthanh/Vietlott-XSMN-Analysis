@@ -12,9 +12,10 @@
   "sources": [
     "https://sxmn.com.vn/",
     "https://www.minhngoc.net.vn/free/kqxs/mien-nam/03-12-2026.html",
+    "https://xosodaiphatvn.com/kqxsmn/03-12-2026",
     "https://kqxs.wiki/xsmn-03-12-2026"
   ],
-  "source_count": 3,
+  "source_count": 4,
   "configured_independent_sources": [
     "https://www.minhngoc.net.vn/free/kqxs/mien-nam/03-12-2026.html",
     "https://www.xsmn.net/kqxs-ngay-03-12-2026",
@@ -34,28 +35,28 @@
       "matches_live": true
     },
     {
+      "url": "https://xosodaiphatvn.com/kqxsmn/03-12-2026",
+      "matches_live": true
+    },
+    {
       "url": "https://kqxs.wiki/xsmn-03-12-2026",
       "matches_live": true
     }
   ],
   "source_errors": [
-    "https://xosodaiphatvn.com/kqxsmn/03-12-2026: browser fallback incomplete: Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://xosodaiphatvn.com/kqxsmn/03-12-2026\", waiting until \"domcontentloaded\"\n",
     "https://www.xsmn.net/kqxs-ngay-03-12-2026: incomplete station/prize parse []",
     "https://xskt.net/xsmn/03-12-2026: incomplete station/prize parse []",
     "https://kqsx.vn/ket-qua-ngay/xsmn-03-12-2026: incomplete station/prize parse []",
     "https://xosotin.net/ket-qua/xsmn/03-12-2026.html: 525 Server Error: <none> for url: https://xosotin.net/ket-qua/xsmn/03-12-2026.html",
     "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-nam/03-12-2026.html: incomplete station/prize parse []",
-    "https://xosodaiphatvn.com/kqxsmn/03-12-2026: HTTPSConnectionPool(host='xosodaiphatvn.com', port=443): Read timed out. (read timeout=18)",
     "https://kqxsmn.net/xsmn/03-12-2026.html: incomplete station/prize parse []",
     "https://www.xoso.net/kqxs/mien-nam/03-12-2026.html: incomplete station/prize parse []",
     "https://ketqua77.com/xo-so-ngay/mien-nam-xsmn-03-12-2026.html: incomplete station/prize parse []"
   ],
-  "capture_methods": {
-    "https://xosodaiphatvn.com/kqxsmn/03-12-2026": "browser_failed"
-  },
+  "capture_methods": {},
   "verification": "All winning numbers matched two independent publisher pages; no official issuer certification.",
   "official_issuer_certification": false,
   "verification_mode": "automatic_multi_source",
-  "verified_at_vietnam": "2026-12-03T20:08:16.317044+07:00",
-  "distinct_publisher_count": 3
+  "verified_at_vietnam": "2026-12-03T23:20:55.504784+07:00",
+  "distinct_publisher_count": 4
 }
