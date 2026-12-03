@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-02T14:08:16Z",
+  "generated_at_utc": "2026-12-03T12:57:35Z",
   "source_repository": "https://github.com/vietvudanh/vietlott-data",
   "source_note": "Third-party mirror stating that results are collected from vietlott.vn; cross-check important records against official Vietlott publications.",
   "games": {
     "POWER655": {
-      "records": 1431,
+      "records": 1432,
       "first_date": "2017-08-01",
-      "latest_date": "2026-12-01",
+      "latest_date": "2026-12-03",
       "first_draw_id": "00001",
-      "latest_draw_id": "01431",
-      "numeric_id_count": 1431,
+      "latest_draw_id": "01432",
+      "numeric_id_count": 1432,
       "numeric_id_gaps": [],
       "id_order_anomalies": [],
       "id_order_anomaly_count": 0,
@@ -18,8 +18,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "227b0c144dba9c15e15476de3c0a76634ec63b0e62c43ed0545e7bb4a05a8dad",
-      "bytes": 157152,
+      "sha256": "7b5d3f6673714ebd09a116695dcd3319bae34be668223a9a85ad5943806235e1",
+      "bytes": 157371,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl"
     },
     "MEGA645": {
