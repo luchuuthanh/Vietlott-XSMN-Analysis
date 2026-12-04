@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS",
+  "actual_rows": 54,
+  "expected_rows": 54,
+  "verification": "backfill-late-xskt",
+  "sources": [
+    "https://xskt.in.net/xsmn/04-12-2026.html",
+    "https://www.xosominhngoc.com/free/kqxs/mien-nam/04-12-2026.html"
+  ],
+  "raw_sha256": [
+    "5e04ac4b072c21fbd75e25c7200e7fd65d5624e18304441113550f939b07e075",
+    "59d874a4c9811b1d1b0beda4f90a74bdf78c507460ef58d1c36a80c61515e494",
+    "a3b73dee81aace2aacd02a14fc1782815160bc95ef430cf7f81a524c016d562b"
+  ],
+  "reference_artifact": 15829132101
+}

@@ -1,0 +1,5 @@
+XSMN-FIX01-BACKFILL 2026-12-04
+source: backfill-late-xskt
+XSKT table date: 2026-12-04, HTTP 200 at 20:20:05 +07:00
+Minh Ngoc HTTP 200 at 20:20:09 +07:00
+27/27 verified against both publishers and artifact 15829132101 (16:58 VN).
