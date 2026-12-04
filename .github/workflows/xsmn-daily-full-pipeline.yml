@@ -6,7 +6,7 @@ on:
     - cron: "0 8 * * 0" # Weekly full archive audit; daily draw import runs in xsmn-daily-verified-import.yml
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: xsmn-daily-publish
@@ -25,16 +25,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install pipeline dependencies
         run: python -m pip install --upgrade pandas requests beautifulsoup4
-      - name: Retry full XSMN verification every 5 minutes from 16:45; publish by 17:00
+      - name: Retry full XSMN verification every 5 minutes from 16:45; finish by 17:00
         shell: bash
         run: |
           set -uo pipefail
           mkdir -p xsmn_383_probe xsmn_run_status
+          mkdir -p xsmn_proposal
+          exec > >(tee xsmn_run_status/verification.log) 2>&1
           validation_start=$(date -d '16:45:00' +%s)
           deadline=$(date -d '17:00:00' +%s)
           scheduled=0
@@ -67,8 +70,7 @@ jobs:
             mkdir -p xsmn_383_probe
             rm -f xsmn_383_probe/region_sample.json
 
-            if (
-              set -e
+            if bash -eo pipefail <<'VERIFY'
               curl --fail --silent --show-error --location --max-time 35 https://api.383.im/lottery/region/mn.json -o xsmn_383_probe/region_sample.json
               python scripts/validate_383_xsmn_supplement.py
 
@@ -100,39 +102,27 @@ jobs:
           print(json.dumps({'checks':checks,'normalization':n,'independent_latest':v},ensure_ascii=False,indent=2))
           if not all(checks.values()): sys.exit('Full verification gate failed; retrying whole pipeline.')
           df=pd.read_csv('xsmn_5y_normalized/xsmn_5y_normalized.csv',dtype={'number':str,'last2':str})
-          df.to_csv('data/xsmn_5y_canonical.csv.tmp',index=False,encoding='utf-8-sig')
-          Path('data/xsmn_5y_canonical.json.tmp').write_text(json.dumps({
+          df.to_csv('xsmn_proposal/canonical.csv',index=False,encoding='utf-8-sig')
+          Path('xsmn_proposal/canonical.json').write_text(json.dumps({
             'status':'PASS','updated_at_vietnam':pd.Timestamp.now(tz='Asia/Ho_Chi_Minh').isoformat(),
             'window_start':n['window_start'],'window_end':n['window_end'],'rows':len(df),
             'source':'audited quarterly archive + structurally validated 383 supplement',
             'independent_check':'XoSoTin daily page for latest draw date',
-            'note':'Only published after all gates pass.'
+            'note':'Verification candidate. See verification.log for final comparison and deadline.'
           },ensure_ascii=False,indent=2),encoding='utf-8')
           PY
-            ); then
+          VERIFY
+            then
               now=$(date +%s)
               if (( now >= deadline )); then
                 echo '::error::All checks passed only after 17:00; canonical dataset unchanged.'
-                rm -f data/xsmn_5y_canonical.csv.tmp data/xsmn_5y_canonical.json.tmp
                 exit 1
               fi
-              cmp -n "$(wc -c < data/xsmn_5y_canonical.csv)" data/xsmn_5y_canonical.csv data/xsmn_5y_canonical.csv.tmp || { echo "Historical bytes would change"; exit 1; }
-              mv data/xsmn_5y_canonical.csv.tmp data/xsmn_5y_canonical.csv
-              mv data/xsmn_5y_canonical.json.tmp data/xsmn_5y_canonical.json
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git add data/xsmn_5y_canonical.csv data/xsmn_5y_canonical.json
-              if git diff --cached --quiet; then
-                echo "Canonical dataset already current."
-              else
-                git commit -m "Publish verified daily XSMN five-year dataset"
-                git push origin HEAD:refs/heads/research/xsmn-fix01
-              fi
-              echo "XSMN full verification and publication completed at $(date -Is)."
+              cmp -n "$(wc -c < data/xsmn_5y_canonical.csv)" data/xsmn_5y_canonical.csv xsmn_proposal/canonical.csv || { echo "Historical bytes would change"; exit 1; }
+              echo "Proposal verified at $(date -Is)."
               exit 0
             fi
 
-            rm -f data/xsmn_5y_canonical.csv.tmp data/xsmn_5y_canonical.json.tmp
             now=$(date +%s)
             if (( now >= deadline )); then
               echo '::error::17:00 deadline reached; full pipeline did not pass. Existing canonical history is preserved.'
@@ -146,6 +136,30 @@ jobs:
           done
           echo '::error::17:00 deadline reached before full verification passed; canonical dataset unchanged.'
           exit 1
+      - name: Compare proposed and canonical files
+        if: always() && hashFiles('xsmn_proposal/canonical.csv', 'xsmn_proposal/canonical.json') != ''
+        run: |
+          python - <<'PYDIFF'
+          import csv
+          from collections import Counter
+
+          def read_rows(path):
+              with open(path, encoding="utf-8-sig", newline="") as stream:
+                  reader = csv.reader(stream)
+                  return next(reader), Counter(map(tuple, reader))
+
+          header, current = read_rows("data/xsmn_5y_canonical.csv")
+          proposed_header, proposed = read_rows("xsmn_proposal/canonical.csv")
+          if header != proposed_header:
+              raise SystemExit("CSV schema mismatch")
+          with open("xsmn_proposal/differences.csv", "w", encoding="utf-8-sig", newline="") as stream:
+              writer = csv.writer(stream)
+              writer.writerow(["change", "count", *header])
+              for change, rows in (("removed", current - proposed), ("added", proposed - current)):
+                  for row, count in sorted(rows.items()):
+                      writer.writerow([change, count, *row])
+          PYDIFF
+          diff -u data/xsmn_5y_canonical.json xsmn_proposal/canonical.json > xsmn_proposal/manifest.diff || test "$?" -eq 1
       - name: Report only failures at or after the 17:00 deadline
         if: always()
         shell: bash
@@ -200,5 +214,6 @@ jobs:
             xsmn_5y_normalized/
             xsmn_independent_audit/
             xsmn_run_status/
+            xsmn_proposal/
           if-no-files-found: warn
           retention-days: 90
