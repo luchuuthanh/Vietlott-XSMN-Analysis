@@ -1,0 +1,93 @@
+2026-11-14: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-15: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-16: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-17: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-18: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-19: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-20: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-23: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-24: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-25: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-26: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-27: existing prize keys and winning numbers match; source metadata may differ.
+{
+  "status": "PASS",
+  "dates_checked": [
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
+  ],
+  "dates_appended": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
+  ],
+  "rows_added": 216,
+  "canonical_rows": 104940,
+  "window_end": "2026-12-03",
+  "duplicate_keys": 0
+}
+2026-11-14: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-15: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-16: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-17: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-18: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-19: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-20: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-23: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-24: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-25: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-26: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-27: existing prize keys and winning numbers match; source metadata may differ.
+2026-11-30: existing prize keys and winning numbers match; source metadata may differ.
+2026-12-01: existing prize keys and winning numbers match; source metadata may differ.
+2026-12-02: existing prize keys and winning numbers match; source metadata may differ.
+2026-12-03: existing prize keys and winning numbers match; source metadata may differ.
+{
+  "status": "PASS",
+  "dates_checked": [
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
+  ],
+  "dates_appended": [],
+  "rows_added": 0,
+  "canonical_rows": 104940,
+  "window_end": "2026-12-03",
+  "duplicate_keys": 0
+}
+2026-11-27 54 {'Binh Duong': 18, 'Tra Vinh': 18, 'Vinh Long': 18}
+2026-11-28 72 {'Binh Phuoc': 18, 'Hau Giang': 18, 'Long An': 18, 'TP. HCM': 18}
+2026-11-29 54 {'Da Lat': 18, 'Kien Giang': 18, 'Tien Giang': 18}
+2026-11-30 54 {'Ca Mau': 18, 'Dong Thap': 18, 'TP. HCM': 18}
+2026-12-01 54 {'Bac Lieu': 18, 'Ben Tre': 18, 'Vung Tau': 18}
+2026-12-02 54 {'Can Tho': 18, 'Dong Nai': 18, 'Soc Trang': 18}
+2026-12-03 54 {'An Giang': 18, 'Binh Thuan': 18, 'Tay Ninh': 18}
+Original bytes preserved; repeat merge added zero rows.

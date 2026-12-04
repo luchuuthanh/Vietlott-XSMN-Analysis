@@ -1,0 +1,9 @@
+2026-12-01T04:30:26.3976270Z ##[warning]Today's draw not independently verified yet; keeping any pending snapshot and continuing safely.
+2026-12-01T04:30:26.4876514Z [main 661c808] Record XSMN source-by-source diagnostics for 2026-12-01
+2026-12-01T04:30:27.7943290Z To https://github.com/luchuuthanh/Vietlott-XSMN-Analysis
+2026-12-01T04:30:27.7943934Z    1abaf6a..661c808  HEAD -> main
+2026-12-01T04:30:28.9648508Z [main 100586d] Consolidate independently verified daily XSMN history
+2026-12-01T04:30:30.3071563Z To https://github.com/luchuuthanh/Vietlott-XSMN-Analysis
+2026-12-01T04:30:30.3072032Z    661c808..100586d  HEAD -> main
+2026-12-01T04:30:30.9276579Z Canonical history ends 2026-11-29; backfill starts 2026-11-30
+2026-12-01T04:30:30.9517053Z ##[notice]Live/pending verification window: historical backfill deferred until 21:00; today's verified overlay was processed first.

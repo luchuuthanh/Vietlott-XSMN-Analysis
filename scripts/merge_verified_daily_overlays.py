@@ -133,9 +133,17 @@ def main():
     merged=merged.sort_values(KEYS,kind="stable")
     if merged.duplicated(KEYS).any():
         raise SystemExit("Duplicate keys detected after overlay consolidation.")
-    tmp=CANONICAL.with_suffix(".csv.tmp")
-    merged.to_csv(tmp,index=False,encoding="utf-8-sig")
-    tmp.replace(CANONICAL)
+    if additions:
+        from shutil import copyfile
+        tmp=CANONICAL.with_suffix(".csv.tmp")
+        copyfile(CANONICAL,tmp)
+        appended=pd.concat(additions,ignore_index=True)[COLS].sort_values(KEYS,kind="stable")
+        with tmp.open("ab+") as target:
+            target.seek(-1,2)
+            if target.read(1)!=b"\n":
+                target.write(b"\n")
+            target.write(appended.to_csv(index=False,header=False).encode("utf-8"))
+        tmp.replace(CANONICAL)
     now=pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").isoformat()
     latest=merged["date"].max()
     latest_frame=merged.loc[merged["date"]==latest]

@@ -1,0 +1,16 @@
+run_id,commit,files,canonical_max
+46529791709,664241efb2769f8efbfd0bdde68d01ba4d3ec5d8,data/xsmn_verification_diagnostics_2026-12-01.json,2026-11-29
+46529791709,d8d4e4110b57b14da1bb9225f9be0d303b10e2bb,data/xsmn_5y_canonical.json,2026-11-29
+46534815864,e6146daca9c6eafaf9cb7aa4bcf97006a9875090,data/xsmn_5y_canonical.json,2026-11-29
+46538469425,aec0fe6287a6c3425d96280ec447a70bbe1f951d,data/xsmn_verification_diagnostics_2026-12-01.json,2026-11-29
+46538469425,7b230d6168081352be63eb0bdda7620f246435e4,data/xsmn_5y_canonical.json,2026-11-29
+46540763181,a7b917cc2885d3e9a7d88ccf1c63818627da9bd4,data/xsmn_verification_diagnostics_2026-12-01.json,2026-11-29
+46540763181,1abaf6a2ef0453d8812e14ac8b9711f44cdb1d6c,data/xsmn_5y_canonical.json,2026-11-29
+46576048186,661c808fa5beaed6d553bb8f035752f01bb3f3e5,data/xsmn_verification_diagnostics_2026-12-01.json,2026-11-29
+46576048186,100586dc8569652426a36fa34d9fa4b7135ec880,data/xsmn_5y_canonical.json,2026-11-29
+46829518611,0a8aae4c432b2e69df2a94dd00f3fcf00a455a91,data/xsmn_verification_diagnostics_2026-12-02.json,2026-11-29
+46829518611,bc540177526838b8f3fd3f9c3bf2de23d22cf088,data/xsmn_5y_canonical.json,2026-11-29
+46835400223,af3080a7cd3fb09ae3d3b5e965d82789fee0e6e3,data/xsmn_5y_canonical.json,2026-11-29
+46839348451,ecc7021bb767f48e96196a5b111b2800617a7356,data/xsmn_5y_canonical.json,2026-11-29
+46841763198,d831d2b7a622772e37e9c1265d3d3d37af83c42a,data/xsmn_verification_diagnostics_2026-12-02.json,2026-11-29
+46841763198,582da764521ff8e7e4cc9aa7a2781815e35c9ff0,data/xsmn_5y_canonical.json,2026-11-29

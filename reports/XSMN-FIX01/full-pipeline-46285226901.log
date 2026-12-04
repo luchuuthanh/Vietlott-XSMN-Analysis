@@ -1,0 +1,7 @@
+2026-11-29T16:39:39.6709278Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T16:39:39.6709574Z ##[endgroup]
+2026-11-29T16:39:39.6895757Z ##[error]17:35 deadline reached before full verification passed; canonical dataset unchanged.
+2026-11-29T16:39:39.6902385Z ##[error]Process completed with exit code 1.
+2026-11-29T16:39:39.6984467Z   JOB_STATUS: failure
+2026-11-29T16:39:39.6984699Z ##[endgroup]
+2026-11-29T16:39:39.8163395Z ##[error]XSMN pipeline failed or missed the 17:00 completion deadline; inspect failure report.

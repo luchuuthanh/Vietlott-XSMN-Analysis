@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "date": "2026-12-03",
+  "expected_rows": 54,
+  "actual_rows": 54,
+  "sources": [
+    "https://www.xosominhngoc.com/free/kqxs/mien-nam/03-12-2026.html",
+    "https://xskt.in.net/xsmn/03-12-2026.html"
+  ],
+  "verification": "backfill-from-CHECK01",
+  "evidence_commit": "994991f7e0d47c21efdbba2a8a3ccd2c89abe493"
+}
