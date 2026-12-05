@@ -2,9 +2,6 @@ name: Daily XSMN 383 feed validation
 
 on:
   workflow_dispatch:
-  schedule:
-    # Start at 16:45 Vietnam time; retry at 16:50 and 16:55, hard stop at 17:00.
-    - cron: "45 9 * * *"
 
 permissions:
   contents: read

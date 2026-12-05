@@ -19,12 +19,6 @@ on:
       - "scripts/archive_xsmn_from_primary_sources.py"
       - "data/xsmn_daily_verified_*.csv"
       - "data/xsmn_daily_verified_*.json"
-  schedule:
-    - cron: "20,30,40,45,50,55 9 * * *" # 16:20-16:55, including 16:45 confirmation
-    - cron: "0,5,10,15,20,25,30 10 * * *" # 17:00-17:30 every 5 minutes (Asia/Ho_Chi_Minh)
-    - cron: "35,40,45,50,55 10 * * *" # 17:35-17:55 every 5 minutes
-    - cron: "0,20,40 14 * * *" # 21:00-21:40 historical recovery
-    - cron: "*/5 11-13 * * *" # 18:00-20:55 every 5 minutes for pending verification/recovery
 
 permissions:
   contents: write

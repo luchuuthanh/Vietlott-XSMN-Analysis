@@ -2,8 +2,6 @@ name: Daily XSMN full pipeline
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 8 * * 0" # Weekly full archive audit; daily draw import runs in xsmn-daily-verified-import.yml
 
 permissions:
   contents: write
