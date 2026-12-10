@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-09T19:45:48Z",
+  "generated_at_utc": "2026-12-10T05:50:57Z",
   "source_repository": "https://github.com/vietvudanh/vietlott-data",
   "source_note": "Third-party mirror stating that results are collected from vietlott.vn; cross-check important records against official Vietlott publications.",
   "games": {
@@ -37,8 +37,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "c1658839531494841eb28177350c354510f7687c1d2247c10d99fa25aad70650",
-      "bytes": 162109,
+      "sha256": "9d5d23dc7320e6fc30430df525d0c4fde6b8fc72635f2274db07031ec43b3bb6",
+      "bytes": 161993,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl",
       "source_note": "Merged archive: draws 00001-00197 from the NhanAZ-Data/vietlott-research historical Mega 6/45 CSV (which includes official Vietlott source-page/PDF links); draws 00198 onward from the vietvudanh/vietlott-data mirror. Not every historical row has been independently re-checked against official PDFs.",
       "historical_backfill_source": "https://github.com/NhanAZ-Data/vietlott-research/blob/main/datasets/draws/mega645/all.csv"
@@ -58,17 +58,17 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "0549525e355126db95a9619fb5ae0470c87ef7e7ffbe2cca0d8eb517b742d54e",
-      "bytes": 111802,
+      "sha256": "a6a1036840b37089bf8ffe76bec38e5c9c7c15011d2845410abe4c37921faeac",
+      "bytes": 111562,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl"
     },
     "MAX3D": {
-      "records": 1168,
+      "records": 1169,
       "first_date": "2019-04-22",
-      "latest_date": "2026-12-07",
+      "latest_date": "2026-12-09",
       "first_draw_id": "00001",
-      "latest_draw_id": "01168",
-      "numeric_id_count": 1168,
+      "latest_draw_id": "01169",
+      "numeric_id_count": 1169,
       "numeric_id_gaps": [],
       "id_order_anomalies": [
         {
@@ -90,8 +90,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "866924b88195ee22bacef11fc133026c3005b7b4c237d6459a7fd661366a6b96",
-      "bytes": 279152,
+      "sha256": "f7da84f389d1173b0b064693165196a62bc7ffb77241a7b013a8881e8a265c5a",
+      "bytes": 279391,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d.jsonl",
       "warning": "Draw IDs are not in ascending source order. Inspect source history before treating archive as complete."
     },
@@ -115,12 +115,12 @@
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl"
     },
     "BINGO18": {
-      "records": 104205,
+      "records": 104364,
       "first_date": "2024-12-03",
-      "latest_date": "2026-12-09",
+      "latest_date": "2026-12-10",
       "first_draw_id": "0083123",
-      "latest_draw_id": "0200041",
-      "numeric_id_count": 104205,
+      "latest_draw_id": "0200200",
+      "numeric_id_count": 104364,
       "numeric_id_gaps": [
         {
           "after": "134402",
@@ -345,14 +345,14 @@
           "date": "2026-11-04"
         }
       ],
-      "id_order_anomaly_count": 88,
+      "id_order_anomaly_count": 90,
       "schedule_date_anomalies": [],
       "schedule_date_anomaly_count": 0,
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 100,
-      "sha256": "88f2e89593292713619e5b937e659559a9b37dd294be0af82d8ee017c3de1f75",
-      "bytes": 14104631,
+      "sha256": "a29c0e7be4e05d5993e4a544a938c6dc8d6ec15009ac3f43801edd7c02e02dae",
+      "bytes": 14124409,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl",
       "warning": "Numeric draw-id gaps detected; Draw IDs are not in ascending source order. Inspect source history before treating archive as complete."
     }
