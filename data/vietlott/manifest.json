@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T21:41:41Z",
+  "generated_at_utc": "2026-12-11T07:42:55Z",
   "source_repository": "https://github.com/vietvudanh/vietlott-data",
   "source_note": "Third-party mirror stating that results are collected from vietlott.vn; cross-check important records against official Vietlott publications.",
   "games": {
@@ -18,8 +18,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "aa602a8bad5e0b38963e35c2cb8401b80fb9db53f47eb4b8088c86cf21fe5196",
-      "bytes": 157680,
+      "sha256": "66789210e5d23b89b14b9fac5bd05020715ebc36d29ce9ab2f11d6004e2fd2ab",
+      "bytes": 157563,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl"
     },
     "MEGA645": {
@@ -44,12 +44,12 @@
       "historical_backfill_source": "https://github.com/NhanAZ-Data/vietlott-research/blob/main/datasets/draws/mega645/all.csv"
     },
     "POWER535": {
-      "records": 1060,
+      "records": 1061,
       "first_date": "2025-06-29",
-      "latest_date": "2026-12-10",
+      "latest_date": "2026-12-11",
       "first_draw_id": "00001",
-      "latest_draw_id": "01060",
-      "numeric_id_count": 1060,
+      "latest_draw_id": "01061",
+      "numeric_id_count": 1061,
       "numeric_id_gaps": [],
       "id_order_anomalies": [],
       "id_order_anomaly_count": 0,
@@ -58,8 +58,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "efaf279a2f3e25188771f0f27f521dfa1ec1a15432b92803b3321bbf03cf982b",
-      "bytes": 112003,
+      "sha256": "00c1406437845cae46cf896e974cb63c41a637dd7be3df73201a4fabf5a07aea",
+      "bytes": 111983,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl"
     },
     "MAX3D": {
@@ -96,12 +96,12 @@
       "warning": "Draw IDs are not in ascending source order. Inspect source history before treating archive as complete."
     },
     "MAX3DPRO": {
-      "records": 815,
+      "records": 816,
       "first_date": "2021-09-14",
-      "latest_date": "2026-12-08",
+      "latest_date": "2026-12-10",
       "first_draw_id": "00001",
-      "latest_draw_id": "00815",
-      "numeric_id_count": 815,
+      "latest_draw_id": "00816",
+      "numeric_id_count": 816,
       "numeric_id_gaps": [],
       "id_order_anomalies": [],
       "id_order_anomaly_count": 0,
@@ -110,17 +110,17 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "8277ab7cb6a02d84af6ea7d835c81d44670bc707386183c1165b193ec91fc074",
-      "bytes": 194785,
+      "sha256": "ad5970510bcfe6404c1a3e8f4bb6b5f64f766b5282a61f4e66ef539ed5eef385",
+      "bytes": 195024,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl"
     },
     "BINGO18": {
-      "records": 104364,
+      "records": 104523,
       "first_date": "2024-12-03",
-      "latest_date": "2026-12-10",
+      "latest_date": "2026-12-11",
       "first_draw_id": "0083123",
-      "latest_draw_id": "0200200",
-      "numeric_id_count": 104364,
+      "latest_draw_id": "0200359",
+      "numeric_id_count": 104523,
       "numeric_id_gaps": [
         {
           "after": "134402",
@@ -345,14 +345,14 @@
           "date": "2026-11-04"
         }
       ],
-      "id_order_anomaly_count": 90,
+      "id_order_anomaly_count": 92,
       "schedule_date_anomalies": [],
       "schedule_date_anomaly_count": 0,
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 100,
-      "sha256": "a29c0e7be4e05d5993e4a544a938c6dc8d6ec15009ac3f43801edd7c02e02dae",
-      "bytes": 14124409,
+      "sha256": "f40e229b4e42e2895e3244ee680ac9f4d107da1b7f4d330a69cd3b14944dbd1e",
+      "bytes": 14144183,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl",
       "warning": "Numeric draw-id gaps detected; Draw IDs are not in ascending source order. Inspect source history before treating archive as complete."
     }
