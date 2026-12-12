@@ -48,12 +48,15 @@
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
   ],
-  "dates_appended": [],
-  "rows_added": 0,
-  "canonical_rows": 105390,
-  "window_end": "2026-12-11",
+  "dates_appended": [
+    "2026-12-12"
+  ],
+  "rows_added": 72,
+  "canonical_rows": 105462,
+  "window_end": "2026-12-12",
   "duplicate_keys": 0
 }
 2026-11-14: existing prize keys and winning numbers match; source metadata may differ.
@@ -80,6 +83,7 @@
 2026-12-09: existing prize keys and winning numbers match; source metadata may differ.
 2026-12-10: existing prize keys and winning numbers match; source metadata may differ.
 2026-12-11: existing prize keys and winning numbers match; source metadata may differ.
+2026-12-12: existing prize keys and winning numbers match; source metadata may differ.
 {
   "status": "PASS",
   "dates_checked": [
@@ -106,12 +110,13 @@
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
   ],
   "dates_appended": [],
   "rows_added": 0,
-  "canonical_rows": 105390,
-  "window_end": "2026-12-11",
+  "canonical_rows": 105462,
+  "window_end": "2026-12-12",
   "duplicate_keys": 0
 }
 2026-11-27 54 {'Binh Duong': 18, 'Tra Vinh': 18, 'Vinh Long': 18}
