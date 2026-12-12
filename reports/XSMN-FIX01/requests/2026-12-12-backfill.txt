@@ -1,0 +1,4 @@
+XSMN-FIX01-BACKFILL 2026-12-12 backfill-late-missed-run
+source: backfill-late-missed-run
+Date: 2026-12-12
+Minh Ngoc and XSKT: HTTP 200, correct table date, 36/36 matching cells, 72 verified numbers.
