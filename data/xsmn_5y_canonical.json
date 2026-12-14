@@ -1,13 +1,13 @@
 {
   "status": "PASS",
-  "updated_at_vietnam": "2026-12-13T16:40:05.116351+07:00",
+  "updated_at_vietnam": "2026-12-14T16:50:03.987331+07:00",
   "window_start": "2021-11-05",
-  "window_end": "2026-12-13",
-  "rows": 105516,
+  "window_end": "2026-12-14",
+  "rows": 105570,
   "source": "audited quarterly archive + 383 supplement + multi-source daily overlays",
   "independent_check": "Daily results compared against at least two independent published sources; secondary-source agreement, not official issuer certification.",
   "note": "Kho lịch sử XSMN 5 năm đã tích hợp đầy đủ các kỳ đến 17/11/2026: 104040 dòng dữ liệu từ 2021-11-05. Ngày 16 và 17/11 đã được bổ sung 108 dòng, kiểm tra không trùng khóa. Ngày 18/11 vẫn chờ đủ kết quả và đối chiếu chéo.",
-  "last_draw_import": "2026-12-13",
+  "last_draw_import": "2026-12-14",
   "last_draw_rows": 54,
   "last_draw_source": "manual_multi_source_verified",
   "last_draw_source_ids": [
@@ -223,6 +223,14 @@
       "stations": 3,
       "status": "PASS",
       "verification": "Multiple published sources cross-checked; not official issuer certification."
+    },
+    {
+      "date": "2026-12-14",
+      "file": "data/xsmn_daily_verified_2026-12-14.csv",
+      "rows": 54,
+      "stations": 3,
+      "status": "PASS",
+      "verification": "Multiple published sources cross-checked; not official issuer certification."
     }
   ],
   "history_overlay_note": "Tất cả các ngày PASS đã được hợp nhất trực tiếp vào canonical CSV; tệp daily verified được giữ làm bằng chứng đối chiếu.",
@@ -382,6 +390,12 @@
       "rows": 54,
       "stations": 3,
       "status": "PASS"
+    },
+    {
+      "date": "2026-12-14",
+      "rows": 54,
+      "stations": 3,
+      "status": "PASS"
     }
   ],
   "latest_live_check": {
@@ -400,7 +414,7 @@
   },
   "archive_status_scope": "PASS applies only to the canonical archive through window_end; latest_live_check has its own status and must not be interpreted as PASS.",
   "last_history_sync": {
-    "checked_at_vietnam": "2026-12-13T16:40:05.116351+07:00",
+    "checked_at_vietnam": "2026-12-14T16:50:03.987331+07:00",
     "status": "PASS",
     "dates_checked": [
       "2026-11-14",
@@ -428,10 +442,11 @@
       "2026-12-10",
       "2026-12-11",
       "2026-12-12",
-      "2026-12-13"
+      "2026-12-13",
+      "2026-12-14"
     ],
     "new_rows_added": 54,
-    "canonical_rows": 105516,
+    "canonical_rows": 105570,
     "duplicate_keys": 0
   },
   "last_history_recheck": {
