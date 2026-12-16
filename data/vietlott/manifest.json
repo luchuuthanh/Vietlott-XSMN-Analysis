@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-15T13:00:23Z",
+  "generated_at_utc": "2026-12-16T01:46:33Z",
   "source_repository": "https://github.com/vietvudanh/vietlott-data",
   "source_note": "Third-party mirror stating that results are collected from vietlott.vn; cross-check important records against official Vietlott publications.",
   "games": {
@@ -44,12 +44,12 @@
       "historical_backfill_source": "https://github.com/NhanAZ-Data/vietlott-research/blob/main/datasets/draws/mega645/all.csv"
     },
     "POWER535": {
-      "records": 1069,
+      "records": 1070,
       "first_date": "2025-06-29",
       "latest_date": "2026-12-15",
       "first_draw_id": "00001",
-      "latest_draw_id": "01069",
-      "numeric_id_count": 1069,
+      "latest_draw_id": "01070",
+      "numeric_id_count": 1070,
       "numeric_id_gaps": [],
       "id_order_anomalies": [],
       "id_order_anomaly_count": 0,
@@ -58,8 +58,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "7c3215bc7241b599b4c332a6ac343a54486a9db2cc03c244880004f868e32458",
-      "bytes": 112663,
+      "sha256": "85ac1c907c4de7e02620142692309dddb0e00f7f254866caf0e1a6aaf4cca904",
+      "bytes": 112882,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl"
     },
     "MAX3D": {
