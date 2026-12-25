@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T21:30:30Z",
+  "generated_at_utc": "2026-12-25T12:53:04Z",
   "source_repository": "https://github.com/vietvudanh/vietlott-data",
   "source_note": "Third-party mirror stating that results are collected from vietlott.vn; cross-check important records against official Vietlott publications.",
   "games": {
@@ -23,12 +23,12 @@
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl"
     },
     "MEGA645": {
-      "records": 1605,
+      "records": 1606,
       "first_date": "2016-07-20",
-      "latest_date": "2026-12-23",
+      "latest_date": "2026-12-25",
       "first_draw_id": "00001",
-      "latest_draw_id": "01605",
-      "numeric_id_count": 1605,
+      "latest_draw_id": "01606",
+      "numeric_id_count": 1606,
       "numeric_id_gaps": [],
       "id_order_anomalies": [],
       "id_order_anomaly_count": 0,
@@ -37,8 +37,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "60e911e7754fa94878a864bea84fd3521c9290ca8d08c81d89e5bb5b6d43932d",
-      "bytes": 162598,
+      "sha256": "fec41916a8219b3e264be64e93ec0f5e268e784c204dc7a4462aa125efb71418",
+      "bytes": 162815,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl",
       "source_note": "Merged archive: draws 00001-00197 from the NhanAZ-Data/vietlott-research historical Mega 6/45 CSV (which includes official Vietlott source-page/PDF links); draws 00198 onward from the vietvudanh/vietlott-data mirror. Not every historical row has been independently re-checked against official PDFs.",
       "historical_backfill_source": "https://github.com/NhanAZ-Data/vietlott-research/blob/main/datasets/draws/mega645/all.csv"
