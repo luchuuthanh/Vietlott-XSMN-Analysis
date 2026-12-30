@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T14:40:11Z",
+  "generated_at_utc": "2026-12-30T21:30:26Z",
   "source_repository": "https://github.com/vietvudanh/vietlott-data",
   "source_note": "Third-party mirror stating that results are collected from vietlott.vn; cross-check important records against official Vietlott publications.",
   "games": {
@@ -37,8 +37,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "46958c5b96fa131c50a331c6c0b836004e28911b20a1ece93f2a694ac83f33cf",
-      "bytes": 163023,
+      "sha256": "7da92e2f654f62c717f4c4e5d39898a5265153cb272f3417b4acfa537213a671",
+      "bytes": 162907,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl",
       "source_note": "Merged archive: draws 00001-00197 from the NhanAZ-Data/vietlott-research historical Mega 6/45 CSV (which includes official Vietlott source-page/PDF links); draws 00198 onward from the vietvudanh/vietlott-data mirror. Not every historical row has been independently re-checked against official PDFs.",
       "historical_backfill_source": "https://github.com/NhanAZ-Data/vietlott-research/blob/main/datasets/draws/mega645/all.csv"
@@ -58,17 +58,17 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "784ca20c2f3639a847967b5f4a038098005754d35ab6324f3f04bf1d185f823a",
-      "bytes": 116136,
+      "sha256": "bed07c6289a0232896077c5903a6ca871f93c45bfd49e4a8116fa9d7098d9823",
+      "bytes": 115896,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl"
     },
     "MAX3D": {
-      "records": 1177,
+      "records": 1178,
       "first_date": "2019-04-22",
-      "latest_date": "2026-12-28",
+      "latest_date": "2026-12-30",
       "first_draw_id": "00001",
-      "latest_draw_id": "01177",
-      "numeric_id_count": 1177,
+      "latest_draw_id": "01178",
+      "numeric_id_count": 1178,
       "numeric_id_gaps": [],
       "id_order_anomalies": [
         {
@@ -90,8 +90,8 @@
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 0,
-      "sha256": "188770b802ac1e3ccc14f23bcbfbdf723d243d67c156bd41e769f3dbe9213f7c",
-      "bytes": 281303,
+      "sha256": "9820f477283ec16db8804c537345f072d4d23082dd2ea1c3c0d4566e50999842",
+      "bytes": 281542,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d.jsonl",
       "warning": "Draw IDs are not in ascending source order. Inspect source history before treating archive as complete."
     },
@@ -115,12 +115,12 @@
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl"
     },
     "BINGO18": {
-      "records": 107504,
+      "records": 107664,
       "first_date": "2024-12-03",
-      "latest_date": "2026-12-29",
+      "latest_date": "2026-12-30",
       "first_draw_id": "0083123",
-      "latest_draw_id": "0203231",
-      "numeric_id_count": 107504,
+      "latest_draw_id": "0203400",
+      "numeric_id_count": 107664,
       "numeric_id_gaps": [
         {
           "after": "134402",
@@ -345,14 +345,14 @@
           "date": "2026-11-04"
         }
       ],
-      "id_order_anomaly_count": 131,
+      "id_order_anomaly_count": 133,
       "schedule_date_anomalies": [],
       "schedule_date_anomaly_count": 0,
       "missing_special_count": 0,
       "missing_bonus_count": 0,
       "numeric_id_gap_count_sampled": 100,
-      "sha256": "0093f9da97b1918886108f146ec553694b799e9a68676a5e04cdb7365be3a013",
-      "bytes": 14515919,
+      "sha256": "dced60bf1031cab22a54c42ff0c34559e04d53ce271f6f8a3c05632aca16308e",
+      "bytes": 14535817,
       "source_url": "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl",
       "warning": "Numeric draw-id gaps detected; Draw IDs are not in ascending source order. Inspect source history before treating archive as complete."
     }
